@@ -482,8 +482,8 @@ The app can be switched between English and हिन्दी from the top bar 
 The choice is remembered on that device; a phone set to Hindi starts in Hindi. It covers the signed-in app
 (business, personal and accounting-firm screens, including reports, purchases and bill scanning, inventory,
 vendors, payments, data upload, Help and Settings), sign-in, sign-up, password and email verification,
-onboarding, the first-visit tour, the page behind a customer's invoice link and the landing page. Still in English:
-the beta request page, terms and privacy, the platform admin pages, CSV export headings, and product and plan
+onboarding, the first-visit tour, the page behind a customer's invoice link, the landing page and the beta form. Still in English:
+terms and privacy, the platform admin pages, CSV export headings, and product and plan
 names.
 
 - All texts live in one file, `frontend/src/lib/i18n/messages.ts`, as `[English, Hindi]` pairs side by side. A

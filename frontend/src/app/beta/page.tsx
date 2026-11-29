@@ -2,19 +2,36 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
 import { Input } from "@/components/ui/Input";
-import { ApiError } from "@/lib/api/client";
+import { Select } from "@/components/ui/Select";
 import { joinWaitlist } from "@/lib/api/betaWaitlist";
+import { ApiError } from "@/lib/api/client";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { MessageKey } from "@/lib/i18n/messages";
 
-const BOOKKEEPING_OPTIONS = [
-  "Spreadsheets",
-  "Paper / notebook",
-  "Accounting software",
-  "An accountant or bookkeeper",
-  "Mostly in my head",
-  "Other",
+// The value is what gets saved and what the owner reads in the admin list, so it stays in English whatever
+// language the visitor reads. The server picks the firm wording for an invitation from words such as
+// "accounting" and "firm" in the saved business type.
+const BUSINESS_KINDS: { value: string; label: MessageKey }[] = [
+  { value: "Shop or retail", label: "beta.kind.shop" },
+  { value: "Wholesale or distribution", label: "beta.kind.wholesale" },
+  { value: "Services", label: "beta.kind.services" },
+  { value: "Small manufacturing or workshop", label: "beta.kind.making" },
+  { value: "Accounting or CA firm", label: "beta.kind.firm" },
+  { value: "Freelancer or self-employed", label: "beta.kind.freelance" },
+  { value: "Other", label: "beta.kind.other" },
+];
+
+const BOOKKEEPING_OPTIONS: { value: string; label: MessageKey }[] = [
+  { value: "Paper / notebook", label: "beta.books.paper" },
+  { value: "Spreadsheets", label: "beta.books.sheets" },
+  { value: "Billing or accounting software", label: "beta.books.software" },
+  { value: "An accountant or CA", label: "beta.books.ca" },
+  { value: "Mostly in my head", label: "beta.books.head" },
+  { value: "Other", label: "beta.books.other" },
 ];
 
 /**
@@ -23,6 +40,7 @@ const BOOKKEEPING_OPTIONS = [
  * interest and nothing else — no account is created and no access is granted.
  */
 export default function BetaWaitlistPage() {
+  const { t } = useT();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [businessName, setBusinessName] = useState("");
@@ -33,7 +51,7 @@ export default function BetaWaitlistPage() {
   const [acknowledged, setAcknowledged] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<MessageKey | null>(null);
   const [done, setDone] = useState(false);
 
   async function handleSubmit(event: FormEvent) {
@@ -54,44 +72,45 @@ export default function BetaWaitlistPage() {
       });
       setDone(true);
     } catch (err) {
-      if (err instanceof ApiError && err.status === 429) {
-        setError("Too many requests from your network just now — please try again in a while.");
-      } else {
-        setError(err instanceof Error ? err.message : "Something went wrong — please try again.");
-      }
+      const status = err instanceof ApiError ? err.status : 0;
+      setError(
+        status === 429 ? "land.form.tooMany" : status === 422 ? "beta.invalid" : "land.form.failed"
+      );
     } finally {
       setIsSubmitting(false);
     }
   }
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-12">
-      <h1 className="mb-2 text-2xl font-semibold">Finverlo private beta</h1>
-      <p className="mb-6 text-sm text-slate-600">
-        Finverlo is a bookkeeping and reporting assistant for small businesses. We are opening a small, free,
-        supervised beta for a handful of businesses that keep their books in spreadsheets today. Registering
-        interest does <strong>not</strong> create an account or give access: we review each request, set up
-        every beta business together, and will email you if there is a place.
-      </p>
+    <main className="mx-auto max-w-xl px-4 py-8 sm:py-12">
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <Link href="/" className="text-xl font-bold tracking-tight text-brand-700">
+          Finverlo
+        </Link>
+        <LanguageSwitcher />
+      </div>
+      <h1 className="mb-3 text-2xl font-semibold">{t("beta.title")}</h1>
+      <p className="mb-2 text-sm leading-relaxed text-slate-600">{t("beta.intro")}</p>
+      <p className="mb-6 text-sm leading-relaxed text-slate-600">{t("beta.noAccount")}</p>
 
       {done ? (
-        <div className="rounded-md bg-emerald-50 p-4 text-sm text-emerald-800">
-          Thanks — your interest is registered. We&apos;ll be in touch only if we can offer you a place.{" "}
+        <div role="status" className="rounded-md bg-emerald-50 p-4 text-sm text-emerald-800">
+          {t("beta.done")}{" "}
           <Link href="/" className="underline">
-            Back to the home page
+            {t("beta.home")}
           </Link>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
             <p role="alert" className="text-sm text-red-600">
-              {error}
+              {t(error)}
             </p>
           )}
-          <FormField label="Your name">
+          <FormField label={t("beta.name")}>
             <Input required maxLength={200} value={name} onChange={(e) => setName(e.target.value)} />
           </FormField>
-          <FormField label="Work email">
+          <FormField label={t("beta.email")}>
             <Input
               required
               type="email"
@@ -100,32 +119,31 @@ export default function BetaWaitlistPage() {
               onChange={(e) => setEmail(e.target.value)}
             />
           </FormField>
-          <FormField label="Business name (optional)">
+          <p className="-mt-2 text-xs text-slate-500">{t("beta.emailHint")}</p>
+          <FormField label={t("beta.business")}>
             <Input maxLength={200} value={businessName} onChange={(e) => setBusinessName(e.target.value)} />
           </FormField>
-          <FormField label="What kind of business is it?">
-            <Input
-              maxLength={100}
-              placeholder="e.g. online shop, freelancer, agency, home bakery"
-              value={businessType}
-              onChange={(e) => setBusinessType(e.target.value)}
-            />
-          </FormField>
-          <FormField label="How do you keep your books today?">
-            <select
-              value={method}
-              onChange={(e) => setMethod(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-            >
-              <option value="">Choose one</option>
-              {BOOKKEEPING_OPTIONS.map((option) => (
-                <option key={option} value={option}>
-                  {option}
+          <FormField label={t("beta.kind")}>
+            <Select value={businessType} onChange={(e) => setBusinessType(e.target.value)}>
+              <option value="">{t("beta.choose")}</option>
+              {BUSINESS_KINDS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {t(option.label)}
                 </option>
               ))}
-            </select>
+            </Select>
           </FormField>
-          <FormField label="What is the main reporting problem you want solved?">
+          <FormField label={t("beta.books")}>
+            <Select value={method} onChange={(e) => setMethod(e.target.value)}>
+              <option value="">{t("beta.choose")}</option>
+              {BOOKKEEPING_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {t(option.label)}
+                </option>
+              ))}
+            </Select>
+          </FormField>
+          <FormField label={t("beta.problem")}>
             <textarea
               maxLength={1000}
               rows={4}
@@ -134,6 +152,7 @@ export default function BetaWaitlistPage() {
               className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
             />
           </FormField>
+          <p className="-mt-2 text-xs text-slate-500">{t("beta.problemHint")}</p>
 
           <label className="flex items-start gap-2 text-sm text-slate-700">
             <input
@@ -142,7 +161,7 @@ export default function BetaWaitlistPage() {
               onChange={(e) => setWeeklyFeedback(e.target.checked)}
               className="mt-1"
             />
-            I&apos;m willing to give short feedback every week during the beta.
+            {t("beta.weekly")}
           </label>
           <label className="flex items-start gap-2 text-sm text-slate-700">
             <input
@@ -152,8 +171,7 @@ export default function BetaWaitlistPage() {
               onChange={(e) => setAcknowledged(e.target.checked)}
               className="mt-1"
             />
-            I understand this is a private, supervised beta, and that I should not send bank details,
-            passwords or real financial files through this form.
+            {t("beta.ack")}
           </label>
 
           {/* Honeypot: off-screen and hidden from assistive tech. */}
@@ -163,13 +181,18 @@ export default function BetaWaitlistPage() {
               autoComplete="off"
               value={website}
               onChange={(e) => setWebsite(e.target.value)}
-              aria-label="Leave this field empty"
+              aria-label={t("beta.leaveEmpty")}
             />
           </div>
 
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Sending..." : "Register my interest"}
+          <Button type="submit" disabled={isSubmitting} className="w-full py-3 text-base sm:w-auto sm:px-6">
+            {isSubmitting ? t("beta.sending") : t("beta.send")}
           </Button>
+          <p className="text-xs text-slate-500">
+            <Link href="/privacy" className="underline">
+              {t("land.footer.privacy")}
+            </Link>
+          </p>
         </form>
       )}
     </main>

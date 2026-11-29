@@ -1227,6 +1227,59 @@ export const messages = {
   "land.footer.terms": ["Terms of Service", "सेवा की शर्तें"],
   "land.footer.privacy": ["Privacy Policy", "गोपनीयता नीति"],
   "land.footer.help": ["Help: support@finverlo.com", "मदद: support@finverlo.com"],
+
+  // ---- beta interest form (/beta)
+  "beta.title": ["Join the Finverlo private beta", "Finverlo के प्राइवेट बीटा से जुड़ें"],
+  "beta.intro": [
+    "Finverlo helps shops, small businesses and accounting firms in India make GST bills, track udhaar and see the day's hisaab. We are running a small, free, supervised beta.",
+    "Finverlo भारत की दुकानों, छोटे कारोबारों और अकाउंटिंग फ़र्मों को GST बिल बनाने, उधार का हिसाब रखने और दिन का हिसाब देखने में मदद करता है। हम एक छोटा, मुफ़्त और देखरेख वाला बीटा चला रहे हैं।",
+  ],
+  "beta.noAccount": [
+    "This form does not create an account or give access. We read each request, set up every beta business together, and email you if there is a place.",
+    "यह फ़ॉर्म खाता नहीं बनाता और न ही पहुँच देता है। हम हर अनुरोध पढ़ते हैं, हर बीटा कारोबार को साथ मिलकर सेट करते हैं, और जगह होने पर आपको ईमेल करते हैं।",
+  ],
+  "beta.name": ["Your name", "आपका नाम"],
+  "beta.email": ["Email", "ईमेल"],
+  "beta.emailHint": ["If there is a place, your invitation will come to this address.", "जगह होने पर आपका न्योता इसी पते पर आएगा।"],
+  "beta.business": ["Shop, business or firm name (optional)", "दुकान, कारोबार या फ़र्म का नाम (ज़रूरी नहीं)"],
+  "beta.kind": ["What kind of business is it?", "कारोबार किस तरह का है?"],
+  "beta.choose": ["Choose one", "एक चुनें"],
+  "beta.kind.shop": ["Shop or retail", "दुकान या खुदरा"],
+  "beta.kind.wholesale": ["Wholesale or distribution", "थोक या वितरण"],
+  "beta.kind.services": ["Services (salon, repair, clinic and so on)", "सेवाएँ (सैलून, मरम्मत, क्लिनिक आदि)"],
+  "beta.kind.making": ["Small manufacturing or workshop", "छोटा निर्माण या वर्कशॉप"],
+  "beta.kind.firm": ["Accounting or CA firm", "अकाउंटिंग या CA फ़र्म"],
+  "beta.kind.freelance": ["Freelancer or self-employed", "फ़्रीलांसर या अपना काम"],
+  "beta.kind.other": ["Something else", "कुछ और"],
+  "beta.books": ["How do you keep your accounts today?", "आज आप हिसाब कैसे रखते हैं?"],
+  "beta.books.paper": ["Notebook or bahi-khata", "कॉपी या बही-खाता"],
+  "beta.books.sheets": ["Spreadsheets (Excel, Google Sheets)", "स्प्रेडशीट (Excel, Google Sheets)"],
+  "beta.books.software": ["Billing or accounting software", "बिलिंग या अकाउंटिंग सॉफ़्टवेयर"],
+  "beta.books.ca": ["My accountant or CA does it", "मेरा अकाउंटेंट या CA रखता है"],
+  "beta.books.head": ["Mostly in my head", "ज़्यादातर याद के भरोसे"],
+  "beta.books.other": ["Something else", "कुछ और"],
+  "beta.problem": ["What do you most want help with?", "आपको सबसे ज़्यादा किस काम में मदद चाहिए?"],
+  "beta.problemHint": [
+    "For example billing, udhaar or reports. You can add your WhatsApp number here too.",
+    "जैसे बिल बनाना, उधार या रिपोर्ट। चाहें तो अपना व्हाट्सऐप नंबर भी यहाँ लिखें।",
+  ],
+  "beta.weekly": [
+    "I am willing to give short feedback every week during the beta.",
+    "बीटा के दौरान मैं हर हफ़्ते छोटी राय देने को तैयार हूँ।",
+  ],
+  "beta.ack": [
+    "I understand this is a private, supervised beta, and that I should not send bank details, passwords or real financial files through this form.",
+    "मैं समझता/समझती हूँ कि यह एक प्राइवेट, देखरेख वाला बीटा है, और इस फ़ॉर्म से बैंक की जानकारी, पासवर्ड या असली वित्तीय फ़ाइलें नहीं भेजनी हैं।",
+  ],
+  "beta.send": ["Register my interest", "मेरा नाम दर्ज करें"],
+  "beta.sending": ["Sending…", "भेजा जा रहा है…"],
+  "beta.done": [
+    "Thanks, your interest is registered. We will be in touch only if we can offer you a place.",
+    "धन्यवाद, आपका नाम दर्ज हो गया है। जगह दे पाने पर ही हम आपसे संपर्क करेंगे।",
+  ],
+  "beta.home": ["Back to the home page", "मुख्य पेज पर वापस जाएँ"],
+  "beta.leaveEmpty": ["Leave this field empty", "यह खाना खाली छोड़ें"],
+  "beta.invalid": ["Please check your name and email and try again.", "अपना नाम और ईमेल जाँचकर फिर कोशिश करें।"],
   // <<more messages>>
 } as const satisfies Record<string, readonly [string, string]>;
 
