@@ -5,8 +5,9 @@ import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  title: "Finverlo — Your AI Finance Manager for Business Growth",
-  description: "AI-powered finance and business management for small and medium businesses",
+  title: "Finverlo — GST bills, udhaar and daily hisaab for shops",
+  description:
+    "Make GST bills, send them on WhatsApp, track udhaar and see your daily hisaab. For shops and small businesses in India, in Hindi or English.",
   manifest: "/manifest.webmanifest",
 };
 

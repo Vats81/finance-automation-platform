@@ -1053,6 +1053,180 @@ export const messages = {
   "vendor.taxIn": ["GSTIN or PAN (optional)", "GSTIN या PAN (ज़रूरी नहीं)"],
   "vendor.taxOther": ["Tax ID (optional)", "टैक्स ID (ज़रूरी नहीं)"],
   "vendor.nameOnly": ["Only the name is saved for this supplier.", "इस सप्लायर का सिर्फ़ नाम सेव है।"],
+
+  // ---- landing page (public). Only describes what the product does today.
+  "land.nav.features": ["What it does", "क्या करता है"],
+  "land.nav.how": ["How to start", "शुरू कैसे करें"],
+  "land.nav.price": ["Price", "कीमत"],
+  "land.nav.faq": ["Questions", "सवाल"],
+  "land.login": ["Log in", "लॉग इन"],
+
+  "land.hero.tag": ["For shops and small businesses in India", "भारत की दुकानों और छोटे कारोबारों के लिए"],
+  "land.hero.title": [
+    "GST bills, udhaar and your daily hisaab, from your phone",
+    "GST बिल, उधार और रोज़ का हिसाब, आपके फ़ोन से",
+  ],
+  "land.hero.text": [
+    "Make a bill in a minute, send it on WhatsApp, and always know who owes you how much. In English or हिन्दी.",
+    "एक मिनट में बिल बनाएँ, व्हाट्सऐप पर भेजें, और हमेशा जानें कि किसने आपको कितना देना है। हिन्दी या English में।",
+  ],
+  "land.cta.invite": ["Ask for a free invite", "मुफ़्त न्योता माँगें"],
+  "land.cta.haveInvite": ["Already invited? Create your account", "न्योता मिल चुका है? खाता बनाएँ"],
+  "land.hero.note": [
+    "Free during the private beta. No card needed.",
+    "प्राइवेट बीटा में मुफ़्त। कार्ड की ज़रूरत नहीं।",
+  ],
+
+  "land.demo.label": ["Example: your day's hisaab as a WhatsApp message", "उदाहरण: दिन का हिसाब, व्हाट्सऐप संदेश के रूप में"],
+  "land.demo.title": ["Sharma Kirana Store - Yesterday", "शर्मा किराना स्टोर - कल"],
+  "land.demo.sales": ["Sales: ₹12,500 (8 sales)", "बिक्री: ₹12,500 (8 बिक्री)"],
+  "land.demo.expenses": ["Expenses: ₹3,200", "खर्च: ₹3,200"],
+  "land.demo.profit": ["Profit: ₹9,300", "मुनाफ़ा: ₹9,300"],
+  "land.demo.collect": ["To collect (udhaar): ₹4,830", "वसूलना है (उधार): ₹4,830"],
+  "land.demo.debtor1": ["Asha Stores: ₹3,150", "आशा स्टोर्स: ₹3,150"],
+  "land.demo.debtor2": ["Ravi Traders: ₹1,680", "रवि ट्रेडर्स: ₹1,680"],
+
+  "land.features.title": ["What you can do", "आप क्या-क्या कर सकते हैं"],
+  "land.f1.title": ["GST bills", "GST बिल"],
+  "land.f1.body": [
+    "Add a GST rate and HSN code to each item. CGST + SGST or IGST is worked out for you, on a printable invoice with a UPI QR to get paid.",
+    "हर सामान पर GST दर और HSN कोड डालें। CGST + SGST या IGST अपने आप निकलता है, और छापने लायक बिल पर पैसे लेने के लिए UPI QR भी होता है।",
+  ],
+  "land.f2.title": ["Send bills on WhatsApp", "व्हाट्सऐप पर बिल भेजें"],
+  "land.f2.body": [
+    "One tap opens WhatsApp with the message ready and a private link to the bill. You press send. You can switch the link off later.",
+    "एक टैप में व्हाट्सऐप खुलता है, संदेश और बिल का निजी लिंक तैयार। भेजें आप दबाते हैं। लिंक बाद में बंद भी कर सकते हैं।",
+  ],
+  "land.f3.title": ["Udhaar, never forgotten", "उधार कभी न भूलें"],
+  "land.f3.body": [
+    "See who owes you, the biggest first and how many days late. Send a polite WhatsApp reminder with your UPI ID.",
+    "देखें किसने कितना देना है, सबसे बड़ी रकम पहले और कितने दिन की देरी। अपने UPI ID के साथ व्हाट्सऐप पर विनम्र याद दिलाएँ।",
+  ],
+  "land.f4.title": ["Quick sale", "तुरंत बिक्री"],
+  "land.f4.body": [
+    "At the counter: type the amount, pick the customer, mark it paid, part paid or udhaar. The bill number is filled in for you.",
+    "काउंटर पर: रकम लिखें, ग्राहक चुनें, चुकाया, आंशिक या उधार दबाएँ। बिल नंबर अपने आप भर जाता है।",
+  ],
+  "land.f5.title": ["The day's hisaab", "दिन का हिसाब"],
+  "land.f5.body": [
+    "Sales, expenses, profit and who owes you, for today, yesterday or the week, ready to send to your WhatsApp.",
+    "आज, कल या हफ़्ते की बिक्री, खर्च, मुनाफ़ा और उधार, आपके व्हाट्सऐप पर भेजने को तैयार।",
+  ],
+  "land.f6.title": ["Stock and purchases", "स्टॉक और खरीद"],
+  "land.f6.body": [
+    "Photograph a supplier's bill to record the purchase and add it to stock. Items running low are flagged.",
+    "सप्लायर के बिल की फ़ोटो लें, खरीद दर्ज हो और स्टॉक में जुड़ जाए। कम होता सामान अपने आप दिखता है।",
+  ],
+  "land.f7.title": ["Expenses and reports", "खर्च और रिपोर्ट"],
+  "land.f7.body": [
+    "Note rent, salaries and other spending. Get profit and loss by day, week or month as a PDF or spreadsheet file.",
+    "किराया, तनख़्वाह और बाकी खर्च लिखें। दिन, हफ़्ते या महीने का मुनाफ़ा-घाटा PDF या स्प्रेडशीट फ़ाइल में पाएँ।",
+  ],
+  "land.f8.title": ["Hindi or English", "हिन्दी या English"],
+  "land.f8.body": [
+    "Use the app and your WhatsApp messages in हिन्दी or English, and switch whenever you like.",
+    "ऐप और व्हाट्सऐप संदेश हिन्दी या English में इस्तेमाल करें, और जब चाहें बदलें।",
+  ],
+
+  "land.how.title": ["How to start", "शुरू कैसे करें"],
+  "land.s1.title": ["Ask for an invite", "न्योता माँगें"],
+  "land.s1.body": [
+    "Fill in the short form below. We are letting shops in a few at a time.",
+    "नीचे का छोटा फ़ॉर्म भरें। हम थोड़ी-थोड़ी दुकानों को जोड़ रहे हैं।",
+  ],
+  "land.s2.title": ["Add your shop", "अपनी दुकान जोड़ें"],
+  "land.s2.body": [
+    "Name, GSTIN if you have one, and your UPI ID. Bring in customers or products from a file if you like.",
+    "नाम, GSTIN (अगर है) और अपना UPI ID। चाहें तो फ़ाइल से ग्राहक या प्रोडक्ट ले आएँ।",
+  ],
+  "land.s3.title": ["Start billing", "बिल बनाना शुरू करें"],
+  "land.s3.body": [
+    "Record sales from your phone. Your udhaar list and daily hisaab build themselves.",
+    "फ़ोन से बिक्री दर्ज करें। उधार की सूची और रोज़ का हिसाब अपने आप बनता जाता है।",
+  ],
+
+  "land.ca.title": ["Accountant or CA?", "अकाउंटेंट या CA हैं?"],
+  "land.ca.body": [
+    "Look after many client businesses from one firm account, with your own staff and roles.",
+    "एक फ़र्म खाते से कई क्लाइंट कारोबार संभालें, अपने स्टाफ़ और भूमिकाओं के साथ।",
+  ],
+  "land.ca.cta": ["Talk to us", "हमसे बात करें"],
+
+  "land.price.title": ["Free during the private beta", "प्राइवेट बीटा में मुफ़्त"],
+  "land.price.text": [
+    "We are in early access. Nobody is being charged, and paid plans are not available yet.",
+    "यह शुरुआती दौर है। किसी से पैसे नहीं लिए जा रहे, और पेड प्लान अभी उपलब्ध नहीं हैं।",
+  ],
+  "land.price.card": ["Early access", "शुरुआती पहुँच"],
+  "land.price.free": ["₹0", "₹0"],
+  "land.p1": ["GST bills with PDF, UPI QR and WhatsApp sharing", "GST बिल: PDF, UPI QR और व्हाट्सऐप पर भेजना"],
+  "land.p2": ["Quick sale, udhaar list and reminders", "तुरंत बिक्री, उधार सूची और याद दिलाना"],
+  "land.p3": ["Daily and weekly hisaab for WhatsApp", "व्हाट्सऐप के लिए रोज़ और हफ़्ते का हिसाब"],
+  "land.p4": ["Purchases, expenses, stock, customers and suppliers", "खरीद, खर्च, स्टॉक, ग्राहक और सप्लायर"],
+  "land.p5": ["Profit and loss reports", "मुनाफ़ा-घाटा रिपोर्ट"],
+  "land.p6": ["AI assistant for questions about your own numbers", "आपके अपने आँकड़ों पर सवालों के लिए AI सहायक"],
+  "land.p7": ["Hindi and English", "हिन्दी और English"],
+
+  "land.faq.title": ["Common questions", "आम सवाल"],
+  "land.q1": ["Does it file my GST returns?", "क्या यह मेरा GST रिटर्न भरता है?"],
+  "land.a1": [
+    "No. It makes your GST bills and keeps your sales and purchases in one place. Your return is still filed by you or your CA.",
+    "नहीं। यह आपके GST बिल बनाता है और बिक्री-खरीद एक जगह रखता है। रिटर्न आप या आपके CA ही भरते हैं।",
+  ],
+  "land.q2": ["I am not registered for GST. Can I use it?", "मेरा GST रजिस्ट्रेशन नहीं है। क्या मैं इस्तेमाल कर सकता/सकती हूँ?"],
+  "land.a2": [
+    "Yes. Without a GSTIN your bills are ordinary invoices, and everything else works the same.",
+    "हाँ। GSTIN के बिना आपके बिल साधारण बिल बनते हैं, बाकी सब वैसे ही चलता है।",
+  ],
+  "land.q3": ["Do I need a computer?", "क्या कंप्यूटर ज़रूरी है?"],
+  "land.a3": [
+    "No. It works in your phone's browser and you can add it to your home screen. You need an internet connection.",
+    "नहीं। यह आपके फ़ोन के ब्राउज़र में चलता है और होम स्क्रीन पर जोड़ सकते हैं। इंटरनेट चाहिए।",
+  ],
+  "land.q4": ["Does it send WhatsApp messages on its own?", "क्या यह खुद व्हाट्सऐप संदेश भेजता है?"],
+  "land.a4": [
+    "No. It opens WhatsApp with the message ready, and you press send. Nothing goes to your customers without you.",
+    "नहीं। यह तैयार संदेश के साथ व्हाट्सऐप खोलता है, और भेजें आप दबाते हैं। आपके बिना आपके ग्राहकों को कुछ नहीं जाता।",
+  ],
+  "land.q5": ["Is the printed bill in Hindi?", "क्या छपा बिल हिन्दी में होता है?"],
+  "land.a5": [
+    "The app and the WhatsApp messages can be in Hindi. The printed invoice is in English.",
+    "ऐप और व्हाट्सऐप संदेश हिन्दी में हो सकते हैं। छपा हुआ बिल English में होता है।",
+  ],
+  "land.q6": ["Who can see my shop's data?", "मेरी दुकान का डेटा कौन देख सकता है?"],
+  "land.a6": [
+    "Other shops cannot. You choose which people get into your shop. Like any online service, Finverlo runs the system and can access stored data to keep it working. A bill link you send shows only that one bill, expires after 60 days, and you can switch it off sooner.",
+    "दूसरी दुकानें नहीं देख सकतीं। आपकी दुकान में कौन आए, यह आप तय करते हैं। हर ऑनलाइन सेवा की तरह, सिस्टम Finverlo चलाता है और उसे चालू रखने के लिए सेव किए डेटा तक पहुँच सकता है। भेजा गया बिल लिंक सिर्फ़ वही एक बिल दिखाता है, 60 दिन में बंद हो जाता है, और आप उसे पहले भी बंद कर सकते हैं।",
+  ],
+
+  "land.form.title": ["Ask for an invite", "न्योता माँगें"],
+  "land.form.text": [
+    "Tell us a little about your shop and we will get in touch.",
+    "अपनी दुकान के बारे में थोड़ा बताएँ, हम आपसे संपर्क करेंगे।",
+  ],
+  "land.form.name": ["Your name", "आपका नाम"],
+  "land.form.email": ["Email", "ईमेल"],
+  "land.form.shop": ["Shop or business name", "दुकान या कारोबार का नाम"],
+  "land.form.message": [
+    "What do you sell? You can add your WhatsApp number too.",
+    "आप क्या बेचते हैं? चाहें तो अपना व्हाट्सऐप नंबर भी लिखें।",
+  ],
+  "land.form.send": ["Send request", "अनुरोध भेजें"],
+  "land.form.sending": ["Sending…", "भेजा जा रहा है…"],
+  "land.form.done": [
+    "Thanks. We have received your request and will be in touch.",
+    "धन्यवाद। आपका अनुरोध मिल गया है, हम आपसे संपर्क करेंगे।",
+  ],
+  "land.form.tooMany": [
+    "Too many requests from your network just now. Please try again in a while.",
+    "आपके नेटवर्क से अभी बहुत सारे अनुरोध आए हैं। थोड़ी देर बाद कोशिश करें।",
+  ],
+  "land.form.invalid": ["Please check your name and email and try again.", "अपना नाम और ईमेल जाँचकर फिर कोशिश करें।"],
+  "land.form.failed": ["Something went wrong. Please try again.", "कुछ गड़बड़ हो गई। फिर कोशिश करें।"],
+
+  "land.footer.terms": ["Terms of Service", "सेवा की शर्तें"],
+  "land.footer.privacy": ["Privacy Policy", "गोपनीयता नीति"],
+  "land.footer.help": ["Help: support@finverlo.com", "मदद: support@finverlo.com"],
   // <<more messages>>
 } as const satisfies Record<string, readonly [string, string]>;
 

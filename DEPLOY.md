@@ -325,7 +325,9 @@ so that doesn't happen. It needs no secrets.
 
 ## 11. Demo-request form
 
-The landing page's "Request a demo" form posts to `POST /api/v1/contact`.
+The landing page (written for Indian shopkeepers, in English and Hindi) has an "Ask for a free invite" form
+that posts to `POST /api/v1/contact`. It does not add anyone to the beta waitlist: to let someone in, send them
+the `/beta` link, or invite them from the waitlist once they are on it.
 Each submission is saved to the `contact_requests` table first (so a request
 is never lost) and listed newest-first under **Admin → Demo requests**
 (the sidebar link is "Demo requests"). To also be
@@ -480,7 +482,7 @@ The app can be switched between English and हिन्दी from the top bar 
 The choice is remembered on that device; a phone set to Hindi starts in Hindi. It covers the signed-in app
 (business, personal and accounting-firm screens, including reports, purchases and bill scanning, inventory,
 vendors, payments, data upload, Help and Settings), sign-in, sign-up, password and email verification,
-onboarding, the first-visit tour and the page behind a customer's invoice link. Still in English: the landing page,
+onboarding, the first-visit tour, the page behind a customer's invoice link and the landing page. Still in English:
 the beta request page, terms and privacy, the platform admin pages, CSV export headings, and product and plan
 names.
 

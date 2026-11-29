@@ -1,7 +1,7 @@
 {
-  "name": "Finverlo — AI Finance Manager",
+  "name": "Finverlo — GST bills, udhaar and hisaab",
   "short_name": "Finverlo",
-  "description": "AI-powered finance and business management for small and medium businesses",
+  "description": "GST bills, udhaar and daily hisaab for shops and small businesses in India",
   "start_url": "/app/dashboard",
   "display": "standalone",
   "background_color": "#ffffff",
