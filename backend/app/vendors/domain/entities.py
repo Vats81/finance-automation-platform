@@ -105,6 +105,7 @@ class Vendor(AggregateRoot):
         *,
         legal_name: str | None = None,
         contact_email: VendorEmailAddress | None = None,
+        tax_id: TaxId | None = None,
         address: Address | None = None,
     ) -> None:
         changed: list[str] = []
@@ -114,6 +115,9 @@ class Vendor(AggregateRoot):
         if contact_email is not None and contact_email != self.contact_email:
             self.contact_email = contact_email
             changed.append("contact_email")
+        if tax_id is not None and tax_id != self.tax_id:
+            self.tax_id = tax_id
+            changed.append("tax_id")
         if address is not None and address != self.address:
             self.address = address
             changed.append("address")

@@ -44,5 +44,6 @@ export interface CreateBusinessVendorRequest {
 export interface UpdateVendorRequest {
   legal_name?: string;
   contact_email?: string;
+  tax_id?: string;
   address?: Address;
 }

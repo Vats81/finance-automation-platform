@@ -1280,6 +1280,13 @@ export const messages = {
   "beta.home": ["Back to the home page", "मुख्य पेज पर वापस जाएँ"],
   "beta.leaveEmpty": ["Leave this field empty", "यह खाना खाली छोड़ें"],
   "beta.invalid": ["Please check your name and email and try again.", "अपना नाम और ईमेल जाँचकर फिर कोशिश करें।"],
+
+  // ---- editing a supplier
+  "vendor.edit": ["Edit supplier", "सप्लायर बदलें"],
+  "vendor.saved": ["Saved.", "सेव हो गया।"],
+  "vendor.saveFailed": ["Failed to save the supplier", "सप्लायर सेव नहीं हो सका"],
+  "vendor.taxKeep": ["Saved: {tax}. Leave this box empty to keep it.", "सेव है: {tax}। रखने के लिए यह खाना खाली छोड़ें।"],
+  "vendor.taxRemove": ["Remove the saved tax ID", "सेव किया टैक्स ID हटाएँ"],
   // <<more messages>>
 } as const satisfies Record<string, readonly [string, string]>;
 

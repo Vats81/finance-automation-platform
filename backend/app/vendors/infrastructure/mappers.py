@@ -50,6 +50,7 @@ def domain_to_model(vendor: Vendor) -> VendorModel:
 def apply_domain_to_existing_model(vendor: Vendor, model: VendorModel) -> None:
     model.legal_name = vendor.legal_name
     model.contact_email = str(vendor.contact_email)
+    model.tax_id = vendor.tax_id.unmasked
     model.street = vendor.address.street
     model.city = vendor.address.city
     model.state = vendor.address.state

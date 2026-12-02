@@ -36,6 +36,25 @@ class CreateBusinessVendorRequest(BaseModel):
         return None if isinstance(value, str) and not value.strip() else value
 
 
+class AddressEditSchema(BaseModel):
+    """The whole address as the form shows it: empty parts are allowed (all empty clears the address)."""
+
+    street: str = Field(default="", max_length=255)
+    city: str = Field(default="", max_length=120)
+    state: str = Field(default="", max_length=120)
+    postal_code: str = Field(default="", max_length=20)
+    country: str = Field(default="US", max_length=2)
+
+
+class UpdateBusinessVendorRequest(BaseModel):
+    """Anything left out is unchanged; an empty email or tax ID clears it."""
+
+    legal_name: str | None = Field(default=None, max_length=255)
+    contact_email: str | None = Field(default=None, max_length=320)
+    tax_id: str | None = Field(default=None, max_length=20)
+    address: AddressEditSchema | None = None
+
+
 class UpdateVendorRequest(BaseModel):
     legal_name: str | None = None
     contact_email: EmailStr | None = None

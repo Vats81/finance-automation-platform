@@ -13,7 +13,7 @@ from app.shared.application.pagination import PageRequest
 from app.vendors.api.schemas import (
     CreateBusinessVendorRequest,
     PagedVendorsResponse,
-    UpdateVendorRequest,
+    UpdateBusinessVendorRequest,
     VendorResponse,
 )
 from app.vendors.application.commands.create_business_vendor import (
@@ -106,7 +106,7 @@ async def update_business_vendor(
     request: Request,
     business_id: uuid.UUID,
     vendor_id: uuid.UUID,
-    body: UpdateVendorRequest,
+    body: UpdateBusinessVendorRequest,
     _actor: User = Depends(require_business_role(*_can_write)),
     uow: AppUnitOfWork = Depends(get_uow),
 ) -> VendorResponse:
@@ -117,6 +117,7 @@ async def update_business_vendor(
             vendor_id=vendor_id,
             legal_name=body.legal_name,
             contact_email=body.contact_email,
+            tax_id=body.tax_id,
             street=body.address.street if body.address else None,
             city=body.address.city if body.address else None,
             state=body.address.state if body.address else None,

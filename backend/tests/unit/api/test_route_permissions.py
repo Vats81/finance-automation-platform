@@ -684,3 +684,33 @@ def test_a_supplier_can_be_added_with_only_a_name(world: tuple[World, TestClient
     assert client.get(f"{vendors}/{created.json()['id']}", headers=owner).status_code == 200
     bad = client.post(vendors, headers=owner, json={"legal_name": "B", "tax_id": "nonsense"})
     assert bad.status_code == 422
+
+
+def test_a_supplier_can_be_edited_through_the_api(world: tuple[World, TestClient]) -> None:
+    w, client = world
+    vendors = f"/api/v1/businesses/{w.business_a}/vendors"
+    owner = {"x-test-user": "owner_a"}
+    made = client.post(vendors, headers=owner, json={"legal_name": "Gupta Wholesale"}).json()
+    url = f"{vendors}/{made['id']}"
+
+    edited = client.patch(
+        url,
+        headers=owner,
+        json={
+            "legal_name": "Gupta Traders",
+            "contact_email": "a@gupta.example",
+            "tax_id": "27AAPFU0939F1ZV",
+            "address": {"street": "1 Road", "city": "Pune", "state": "Maharashtra", "postal_code": "411001"},
+        },
+    )
+
+    assert edited.status_code == 200, edited.text
+    body = edited.json()
+    assert body["legal_name"] == "Gupta Traders" and body["contact_email"] == "a@gupta.example"
+    assert body["tax_id_masked"] == "27AAPFU0939F1ZV" and body["address"]["city"] == "Pune"
+    assert client.get(url, headers=owner).json()["tax_id_masked"] == "27AAPFU0939F1ZV"
+
+    cleared = client.patch(url, headers=owner, json={"contact_email": "", "tax_id": ""})
+    assert cleared.status_code == 200 and cleared.json()["contact_email"] == ""
+    assert client.patch(url, headers=owner, json={"tax_id": "nonsense"}).status_code == 422
+    assert client.patch(url, headers={"x-test-user": "viewer"}, json={"legal_name": "X"}).status_code == 403

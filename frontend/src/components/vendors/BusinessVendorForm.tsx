@@ -6,25 +6,43 @@ import { FormField } from "@/components/ui/FormField";
 import { Input } from "@/components/ui/Input";
 import { useCurrentBusiness } from "@/lib/business/CurrentBusinessContext";
 import { useT } from "@/lib/i18n/LanguageProvider";
-import { CreateBusinessVendorRequest } from "@/types/vendor";
+import { CreateBusinessVendorRequest, UpdateVendorRequest, VendorResponse } from "@/types/vendor";
 
-const EMPTY = { legal_name: "", contact_email: "", tax_id: "", street: "", city: "", state: "", postal_code: "" };
-
-/** A supplier needs only a name; everything else is optional and left out when blank. */
+/**
+ * A supplier needs only a name; everything else is optional. Adding a supplier leaves blank parts out; editing
+ * one sends what is shown (an empty email or address clears it). A saved EIN or PAN comes back masked, so its
+ * box starts empty and is sent only if something is typed or "remove" is ticked; a GSTIN comes back whole.
+ */
 export function BusinessVendorForm({
   onSubmit,
   isSubmitting,
+  vendor,
+  onCancel,
 }: {
-  onSubmit: (data: CreateBusinessVendorRequest) => void;
+  onSubmit: (data: CreateBusinessVendorRequest & UpdateVendorRequest) => void;
   isSubmitting: boolean;
+  vendor?: VendorResponse;
+  onCancel?: () => void;
 }) {
   const { t } = useT();
   const { currentBusiness } = useCurrentBusiness();
   const indian = currentBusiness?.business.currency === "INR";
-  const [form, setForm] = useState(EMPTY);
+  const editing = Boolean(vendor);
+  const savedTax = vendor?.tax_id_masked ?? "";
+  const taxIsMasked = savedTax.includes("*");
+  const [form, setForm] = useState({
+    legal_name: vendor?.legal_name ?? "",
+    contact_email: vendor?.contact_email ?? "",
+    tax_id: taxIsMasked ? "" : savedTax,
+    street: vendor?.address.street ?? "",
+    city: vendor?.address.city ?? "",
+    state: vendor?.address.state ?? "",
+    postal_code: vendor?.address.postal_code ?? "",
+  });
+  const [removeTax, setRemoveTax] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  function set(field: keyof typeof EMPTY, value: string) {
+  function set(field: keyof typeof form, value: string) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
@@ -41,14 +59,24 @@ export function BusinessVendorForm({
       return;
     }
     setFormError(null);
+    const country = indian ? "IN" : "US";
+    const address = { street, city, state, postal_code: postalCode, country };
+    if (!editing) {
+      onSubmit({
+        legal_name: form.legal_name.trim(),
+        contact_email: form.contact_email.trim() || undefined,
+        tax_id: form.tax_id.trim() || undefined,
+        address: filled === 4 ? address : undefined,
+      });
+      return;
+    }
+    const typedTax = form.tax_id.trim();
     onSubmit({
       legal_name: form.legal_name.trim(),
-      contact_email: form.contact_email.trim() || undefined,
-      tax_id: form.tax_id.trim() || undefined,
-      address:
-        filled === 4
-          ? { street, city, state, postal_code: postalCode, country: indian ? "IN" : "US" }
-          : undefined,
+      contact_email: form.contact_email.trim(),
+      address,
+      // only when it changed: a masked EIN or PAN cannot be sent back
+      ...(removeTax ? { tax_id: "" } : typedTax !== (taxIsMasked ? "" : savedTax) ? { tax_id: typedTax } : {}),
     });
   }
 
@@ -66,9 +94,19 @@ export function BusinessVendorForm({
           maxLength={20}
           placeholder={indian ? "27AAPFU0939F1ZV" : "12-3456789"}
           value={form.tax_id}
+          disabled={removeTax}
           onChange={(e) => set("tax_id", e.target.value.toUpperCase())}
         />
       </FormField>
+      {editing && savedTax && (
+        <div className="-mt-2 space-y-1 text-xs text-slate-500">
+          {taxIsMasked && <p>{t("vendor.taxKeep", { tax: savedTax })}</p>}
+          <label className="flex items-center gap-2">
+            <input type="checkbox" checked={removeTax} onChange={(e) => setRemoveTax(e.target.checked)} />
+            {t("vendor.taxRemove")}
+          </label>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-4">
         <div className="col-span-2">
           <FormField label={t("cust.street")}>
@@ -86,9 +124,22 @@ export function BusinessVendorForm({
         </FormField>
       </div>
       {formError && <p className="text-sm text-red-600">{formError}</p>}
-      <Button type="submit" disabled={isSubmitting} className="w-full">
-        {isSubmitting ? t("s.creating") : t("s.create_vendor")}
-      </Button>
+      <div className="flex gap-3">
+        <Button type="submit" disabled={isSubmitting} className="flex-1">
+          {editing
+            ? isSubmitting
+              ? t("common.saving")
+              : t("set.saveChanges")
+            : isSubmitting
+              ? t("s.creating")
+              : t("s.create_vendor")}
+        </Button>
+        {onCancel && (
+          <Button type="button" variant="secondary" onClick={onCancel} disabled={isSubmitting}>
+            {t("common.cancel")}
+          </Button>
+        )}
+      </div>
     </form>
   );
 }
