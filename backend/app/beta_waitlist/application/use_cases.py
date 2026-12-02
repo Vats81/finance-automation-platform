@@ -85,7 +85,6 @@ def build_invitation_draft(
     """The suggested message. The owner reads and edits it before anything is sent."""
     first_name = (entry.name.split() or ["there"])[0]
     signup_url = f"{frontend_base_url}/app/signup"
-    beta_url = f"{frontend_base_url}/beta"
     is_firm = _looks_like_a_firm(entry)
     who = entry.business_name or ("your firm" if is_firm else "your business")
 
@@ -101,17 +100,19 @@ def build_invitation_draft(
     else:
         steps = (
             f"1. Sign up at {signup_url} with this email address ({entry.work_email}).\n"
-            "2. Register your business and import one month of your spreadsheet (a small file is fine).\n"
-            "3. Compare the totals with what you already have.\n"
-            "4. Keep your existing records, and tell me about anything that doesn't match, however small."
+            "2. Register your business, then open Settings and add your GSTIN (if you have one), your "
+            "address and your UPI ID. You can switch the app to Hindi from the top bar.\n"
+            "3. Record a sale with Quick sale and send the bill to yourself on WhatsApp, to see how it "
+            "looks.\n"
+            "4. Keep your existing records, and tell me about anything that is confusing or doesn't "
+            "match, however small."
         )
     body = (
         f"Hi {first_name},\n\n"
         f"I'd like to invite {who} to the Finverlo beta. Here is how it will go:\n\n"
         f"{steps}\n\n"
         "It's free during the beta and no payment details are involved. Please don't send bank details "
-        f"or real financial files by email. There's a short tester guide at {beta_url}. "
-        f"For anything urgent or odd, write to {support_email}.\n\n"
+        f"or real financial files by email. For anything urgent or odd, write to {support_email}.\n\n"
         "Thank you for helping,\n"
         "The Finverlo beta team"
     )

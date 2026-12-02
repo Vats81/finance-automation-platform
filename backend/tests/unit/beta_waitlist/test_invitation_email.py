@@ -92,6 +92,11 @@ async def test_a_firm_and_a_business_get_different_wording(sending) -> None:  # 
     assert "accounting or bookkeeping firm" in firm_draft.body and firm_draft.is_firm
     assert "accounting or bookkeeping firm" not in shop_draft.body and not shop_draft.is_firm
     assert shop_draft.body.startswith("Hi Ben,")
+    # a shop is told to add its GSTIN and UPI ID and to try a bill on WhatsApp, not to import a spreadsheet
+    assert "GSTIN" in shop_draft.body and "UPI ID" in shop_draft.body and "WhatsApp" in shop_draft.body
+    assert "import one month" not in shop_draft.body
+    # the request form is not a tester guide, so no draft sends people back to it as one
+    assert "tester guide" not in shop_draft.body and "tester guide" not in firm_draft.body
 
 
 # -------------------------------------------------------------------- sending

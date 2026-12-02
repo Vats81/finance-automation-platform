@@ -397,7 +397,7 @@ export const messages = {
   "auth.createOne": ["Create one", "खाता बनाएँ"],
   "auth.haveAccount": ["Already have an account?", "पहले से खाता है?"],
   "auth.createTitle": ["Create your account", "अपना खाता बनाएँ"],
-  "auth.tagline": ["Your AI Finance Manager for Business Growth", "आपके कारोबार के लिए AI फ़ाइनेंस मैनेजर"],
+  "auth.tagline": ["GST bills, udhaar and your daily hisaab", "GST बिल, उधार और रोज़ का हिसाब"],
   "auth.fullName": ["Full name", "पूरा नाम"],
   "auth.createAccount": ["Create account", "खाता बनाएँ"],
   "auth.creating": ["Creating account…", "खाता बन रहा है…"],

@@ -127,8 +127,7 @@ shows "Invitation sent <date>", and a second send needs a deliberate "send again
 > 4. Keep your existing records. Tell me about anything that doesn't match, however small.
 >
 > It's free during the beta and no payment details are involved. I'll check in once a week, and
-> there's a short tester guide at https://www.finverlo.com/beta. For anything urgent or odd,
-> write to support@finverlo.com.
+> I'll send you a short tester guide. For anything urgent or odd, write to support@finverlo.com.
 >
 > Thank you for helping,
 > {{your_name}}
