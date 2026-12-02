@@ -1,9 +1,8 @@
 """Application-layer, fake-repository test of the full submit -> (simulated)
 OCR -> 2-way match -> status pipeline, wiring SubmitInvoiceUseCase and
 RecordOcrResultUseCase together exactly as workers/tasks/ocr_tasks.py does
-in production. No real Postgres/Celery/outbox involved — see
-tests/integration/test_invoice_submission_flow.py (added once testcontainers
-infra lands) for the true end-to-end version through the API and outbox.
+in production. No real Postgres/Celery/outbox involved. (An end-to-end version
+through the old AP API was removed when those endpoints were unmounted.)
 """
 
 import uuid
