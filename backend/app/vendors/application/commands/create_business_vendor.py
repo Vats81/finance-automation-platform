@@ -1,7 +1,7 @@
 import uuid
 from dataclasses import dataclass
 
-from app.shared.domain.exceptions import ValidationException
+from app.shared.domain.exceptions import ConflictException, ValidationException
 from app.vendors.application.ports import VendorsUnitOfWork
 from app.vendors.domain.entities import Vendor
 from app.vendors.domain.value_objects import Address, TaxId, VendorEmailAddress
@@ -38,6 +38,9 @@ class CreateBusinessVendorUseCase:
         name = " ".join(command.legal_name.split())
         if not name:
             raise ValidationException("Enter the supplier's name.")
+        others, _ = await self._uow.vendors.list_for_business(command.business_id, offset=0, limit=10_000)
+        if any(" ".join(o.legal_name.split()).lower() == name.lower() for o in others):
+            raise ConflictException(f"You already have a supplier called {name}.")
         email = (command.contact_email or "").strip()
         tax_id = "".join((command.tax_id or "").split()).upper()
         address_parts = [

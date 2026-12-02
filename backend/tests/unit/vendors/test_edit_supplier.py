@@ -119,3 +119,11 @@ async def test_a_half_filled_address_is_refused_for_a_supplier_with_none() -> No
 
     with pytest.raises(ValidationException):
         await _edit(uow, vendor, city="Pune")
+
+
+async def test_adding_a_supplier_whose_name_already_exists_is_refused() -> None:
+    uow = FakeUnitOfWork()
+    await _supplier(uow, "Sharma Stores")
+
+    with pytest.raises(ConflictException):
+        await _supplier(uow, "  sharma   STORES ")
