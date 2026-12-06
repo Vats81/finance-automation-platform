@@ -118,7 +118,7 @@ class GetDashboardTrendUseCase:
             if not (query.start_date <= sale.invoice_date <= query.end_date):
                 continue
             key = _bucket_key(sale.invoice_date, granularity)
-            revenue_by_bucket[key] += sale.total_amount.amount
+            revenue_by_bucket[key] += sale.net_amount.amount
 
         for expense in expenses:
             if expense.status == ExpenseStatus.VOID:

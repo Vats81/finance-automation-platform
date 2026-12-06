@@ -5,6 +5,7 @@ export interface DashboardSummaryResponse {
   outstanding_receivables: string;
   total_purchases: string;
   outstanding_payables: string;
+  gst_collected: string;
   period_start: string | null;
   period_end: string | null;
 }

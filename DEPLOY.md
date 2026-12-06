@@ -473,8 +473,10 @@ yesterday's numbers each morning; weekly ones get the last 7 days on Monday (or 
    recipient joins it, but is refused for normal customers). Until that is done, businesses use the button.
 3. A business also needs a WhatsApp number saved in Settings (a 10-digit Indian number is read as +91).
 
-Counted as revenue: the Overview and the summary count a sale at its full amount, tax included, so for a
-GST seller "Sales" includes the GST collected.
+Counted as revenue: the Overview, the trend chart and the summary count a sale before GST/tax (what was sold,
+less any discount). The GST charged is reported on its own ("GST collected" on the Overview note and in the
+summary message), and "to collect (udhaar)" still includes it, since the customer owes the full amount.
+Expenses and purchases are still counted at what was paid, GST included.
 
 ### Hindi (and other languages)
 

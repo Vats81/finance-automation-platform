@@ -182,3 +182,33 @@ async def test_purchases_show_in_the_summary_without_touching_net_profit() -> No
     assert everything.net_profit == Decimal(
         "70.00"
     )  # revenue 100 minus expenses 30: purchases are not subtracted
+
+
+async def test_revenue_is_counted_before_tax_and_the_tax_is_reported_separately() -> None:
+    from app.dashboard.application.queries.get_dashboard_trend import (
+        GetDashboardTrendQuery,
+        GetDashboardTrendUseCase,
+    )
+
+    uow = FakeUnitOfWork()
+    business_id = uuid.uuid4()
+    # 100 sold, 10 off, 18% tax on the 90 left = 16.20: the customer pays 106.20, the shop earned 90
+    await CreateSaleUseCase(uow).execute(
+        make_sale_command(business_id, discount=Decimal("10"), tax=Decimal("16.20"))
+    )
+
+    summary = await GetDashboardSummaryUseCase(uow).execute(GetDashboardSummaryQuery(business_id=business_id))
+    trend = await GetDashboardTrendUseCase(uow).execute(
+        GetDashboardTrendQuery(
+            business_id=business_id,
+            start_date=date(2026, 1, 1),
+            end_date=date(2026, 1, 31),
+            granularity="month",
+        )
+    )
+
+    assert summary.total_revenue == Decimal("90.00")
+    assert summary.gst_collected == Decimal("16.20")
+    assert summary.net_profit == Decimal("90.00")
+    assert summary.outstanding_receivables == Decimal("106.20")  # the customer still owes the tax too
+    assert sum(p.revenue for p in trend.points) == Decimal("90.00")

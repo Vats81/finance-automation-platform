@@ -185,7 +185,15 @@ function BusinessDashboard() {
   const hasTrendActivity = trend?.points.some((p) => Number(p.revenue) !== 0 || Number(p.expenses) !== 0);
 
   const metrics = [
-    { label: t("dash.revenue"), value: summary?.total_revenue, hint: t("dash.revenueHint") },
+    {
+      label: t("dash.revenue"),
+      value: summary?.total_revenue,
+      hint: t("dash.revenueHint"),
+      note:
+        summary && Number(summary.gst_collected) > 0
+          ? t("dash.revenueGst", { gst: formatCurrency(summary.gst_collected) })
+          : t("dash.revenueBeforeGst"),
+    },
     { label: t("dash.expenses"), value: summary?.total_expenses, hint: t("dash.expensesHint") },
     { label: t("dash.profit"), value: summary?.net_profit, hint: t("dash.profitHint") },
     {

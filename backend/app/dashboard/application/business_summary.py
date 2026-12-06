@@ -39,6 +39,7 @@ _TEXT = {
         "week": "Last 7 days",
         "to": "to",
         "sales": "Sales",
+        "gst": "GST collected (not in sales)",
         "sale": "sale",
         "sales_n": "sales",
         "expenses": "Expenses",
@@ -56,6 +57,7 @@ _TEXT = {
         "week": "पिछले 7 दिन",
         "to": "से",
         "sales": "बिक्री",
+        "gst": "वसूला GST (बिक्री में शामिल नहीं)",
         "sale": "बिक्री",
         "sales_n": "बिक्री",
         "expenses": "खर्च",
@@ -105,6 +107,7 @@ class BusinessSummary:
     sales_total: Decimal
     sales_count: int
     expenses_total: Decimal
+    gst_collected: Decimal
     profit: Decimal
     to_collect_total: Decimal
     top_debtors: list[SummaryDebtor]
@@ -134,7 +137,9 @@ class BuildBusinessSummaryUseCase:
         expenses_total = sum((p.expenses for p in trend.points), Decimal("0"))
 
         sales, _ = await self._uow.sales.list_for_business(business_id, offset=0, limit=_MAX_SALES_TO_SCAN)
-        sales_count = sum(1 for s in sales if s.status != SaleStatus.VOID and start <= s.invoice_date <= end)
+        in_period = [s for s in sales if s.status != SaleStatus.VOID and start <= s.invoice_date <= end]
+        sales_count = len(in_period)
+        gst_collected = sum((s.tax.amount for s in in_period), Decimal("0"))
 
         owed = await GetReceivablesUseCase(self._uow).execute(
             GetReceivablesQuery(business_id=business_id, today=today)
@@ -157,6 +162,7 @@ class BuildBusinessSummaryUseCase:
             sales_total=sales_total,
             sales_count=sales_count,
             expenses_total=expenses_total,
+            gst_collected=gst_collected,
             profit=sales_total - expenses_total,
             to_collect_total=sum((d.amount for d in debtors), Decimal("0")),
             top_debtors=debtors[:_TOP_DEBTORS],
@@ -182,8 +188,10 @@ def format_summary_message(summary: BusinessSummary, *, link: str, lang: Summary
         sales_line,
         f"{words['expenses']}: {money(summary.expenses_total)}",
         f"{result}: {money(abs(summary.profit))}",
-        "",
     ]
+    if summary.gst_collected > 0:
+        lines.append(f"{words['gst']}: {money(summary.gst_collected)}")
+    lines.append("")
     if summary.to_collect_total > 0:
         lines.append(f"*{words['collect']}: {money(summary.to_collect_total)}*")
         lines += [f"- {d.name or words['walk_in']}: {money(d.amount)}" for d in summary.top_debtors]

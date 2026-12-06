@@ -36,6 +36,9 @@ class DashboardSummary:
     # a cost): net_profit stays revenue minus expenses.
     total_purchases: Decimal = Decimal("0.00")
     outstanding_payables: Decimal = Decimal("0.00")
+    # GST/tax charged on the period's sales. It is not revenue (total_revenue is before tax) but money
+    # held for the government, so it is shown on its own.
+    gst_collected: Decimal = Decimal("0.00")
 
 
 def _in_range(value: date, start: date | None, end: date | None) -> bool:
@@ -68,15 +71,14 @@ class GetDashboardSummaryUseCase:
             query.business_id, offset=0, limit=_MAX_EXPENSES_TO_SCAN
         )
 
-        total_revenue = sum(
-            (
-                sale.total_amount.amount
-                for sale in sales
-                if sale.status != SaleStatus.VOID
-                and _in_range(sale.invoice_date, query.start_date, query.end_date)
-            ),
-            Decimal("0.00"),
-        )
+        sales_in_period = [
+            sale
+            for sale in sales
+            if sale.status != SaleStatus.VOID
+            and _in_range(sale.invoice_date, query.start_date, query.end_date)
+        ]
+        total_revenue = sum((sale.net_amount.amount for sale in sales_in_period), Decimal("0.00"))
+        gst_collected = sum((sale.tax.amount for sale in sales_in_period), Decimal("0.00"))
         total_expenses = sum(
             (
                 expense.total_amount.amount
@@ -125,4 +127,5 @@ class GetDashboardSummaryUseCase:
             period_end=query.end_date,
             total_purchases=total_purchases,
             outstanding_payables=outstanding_payables,
+            gst_collected=gst_collected,
         )

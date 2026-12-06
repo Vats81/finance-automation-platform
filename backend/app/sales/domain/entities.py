@@ -175,8 +175,14 @@ class Sale(AggregateRoot):
         return compute_gst(self.line_items, self.discount)
 
     @property
+    def net_amount(self) -> Money:
+        """What was sold, before GST/tax: the sale's revenue. The tax belongs to the government."""
+        return self.subtotal - self.discount
+
+    @property
     def total_amount(self) -> Money:
-        return self.subtotal - self.discount + self.tax
+        """What the customer pays: net_amount plus tax."""
+        return self.net_amount + self.tax
 
     @property
     def outstanding_amount(self) -> Money:

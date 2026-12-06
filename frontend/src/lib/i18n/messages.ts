@@ -325,6 +325,11 @@ export const messages = {
   "dash.period.all_time": ["All time", "अब तक"],
   "dash.revenue": ["Total revenue", "कुल आमदनी"],
   "dash.revenueHint": ["Connect Sales to see this", "देखने के लिए बिक्री दर्ज करें"],
+  "dash.revenueBeforeGst": ["Before GST.", "GST से पहले।"],
+  "dash.revenueGst": [
+    "Before GST. GST collected: {gst} (not counted here).",
+    "GST से पहले। वसूला GST: {gst} (इसमें शामिल नहीं)।",
+  ],
   "dash.expenses": ["Total expenses", "कुल खर्च"],
   "dash.expensesHint": ["Connect Expenses to see this", "देखने के लिए खर्च दर्ज करें"],
   "dash.profit": ["Net profit", "शुद्ध मुनाफ़ा"],

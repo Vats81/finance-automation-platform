@@ -19,6 +19,7 @@ class DashboardSummaryResponse(BaseModel):
     period_end: date | None
     total_purchases: Decimal
     outstanding_payables: Decimal
+    gst_collected: Decimal
 
     @classmethod
     def from_domain(cls, summary: DashboardSummary) -> "DashboardSummaryResponse":
@@ -31,6 +32,7 @@ class DashboardSummaryResponse(BaseModel):
             period_end=summary.period_end,
             total_purchases=summary.total_purchases,
             outstanding_payables=summary.outstanding_payables,
+            gst_collected=summary.gst_collected,
         )
 
 

@@ -641,10 +641,16 @@ def test_the_whatsapp_summary_and_its_setting_work_through_the_api(world: tuple[
 
     assert summary.status_code == 200, summary.text
     data = summary.json()
-    # the Overview counts a sale at its full amount, tax included, and the summary matches it
-    assert Decimal(data["sales_total"]) == Decimal("1180.00")
+    # sales are counted before GST (the 180 of tax is the government's), while the customer still owes the
+    # full 1,180; the Overview shows the same figures and the GST on its own
+    assert Decimal(data["sales_total"]) == Decimal("1000.00")
     assert Decimal(data["to_collect_total"]) == Decimal("1180.00")
     assert data["message"].startswith("*Biz A*") and "To collect (udhaar)" in data["message"]
+    assert "GST collected (not in sales)" in data["message"]
+    overview = client.get(f"{base}/dashboard/summary", headers={"x-test-user": "viewer"}).json()
+    assert Decimal(overview["total_revenue"]) == Decimal("1000.00")
+    assert Decimal(overview["gst_collected"]) == Decimal("180.00")
+    assert Decimal(overview["outstanding_receivables"]) == Decimal("1180.00")
     assert client.get(f"{base}/dashboard/whatsapp-summary?period=lastweek", headers=owner).status_code == 422
     hindi = client.get(f"{base}/dashboard/whatsapp-summary?period=today&lang=hi", headers=owner)
     assert hindi.status_code == 200 and "बिक्री:" in hindi.json()["message"]
