@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Overview" },
+  { href: "/admin/leads", label: "Leads" },
+  { href: "/admin/services", label: "Service prices" },
   { href: "/admin/businesses", label: "Businesses" },
   { href: "/admin/users", label: "Users" },
   { href: "/admin/contact-requests", label: "Demo requests" },
@@ -20,9 +22,9 @@ export function AdminSidebar() {
   const pathname = usePathname();
 
   return (
-    <nav className="flex h-screen w-56 flex-col border-r border-slate-200 bg-white p-4">
-      <div className="mb-8 px-2 text-lg font-semibold text-brand-700">Finverlo Admin</div>
-      <ul className="flex-1 space-y-1">
+    <nav className="flex shrink-0 flex-col border-b border-slate-200 bg-white p-4 md:h-screen md:w-56 md:border-b-0 md:border-r">
+      <div className="mb-3 px-2 md:mb-8 text-lg font-semibold text-brand-700">Finverlo Admin</div>
+      <ul className="flex flex-wrap gap-1 md:block md:flex-1 md:space-y-1">
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           return (

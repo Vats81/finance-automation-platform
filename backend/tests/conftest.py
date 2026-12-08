@@ -31,6 +31,7 @@ from app.payments.infrastructure import models as payments_models  # noqa: F401
 from app.purchase_orders.infrastructure import models as purchase_orders_models  # noqa: F401
 from app.purchases.infrastructure import models as purchases_models  # noqa: F401
 from app.sales.infrastructure import models as sales_models  # noqa: F401
+from app.services_crm.infrastructure import models as services_crm_models  # noqa: F401
 from app.shared.infrastructure.db.base import Base
 
 # Import every context's ORM models so Base.metadata is fully populated

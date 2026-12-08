@@ -84,7 +84,7 @@ export default function BetaWaitlistPage() {
   return (
     <main className="mx-auto max-w-xl px-4 py-8 sm:py-12">
       <div className="mb-6 flex items-center justify-between gap-3">
-        <Link href="/" className="text-xl font-bold tracking-tight text-brand-700">
+        <Link href="/products/finance" className="text-xl font-bold tracking-tight text-brand-700">
           Finverlo
         </Link>
         <LanguageSwitcher />
@@ -96,7 +96,7 @@ export default function BetaWaitlistPage() {
       {done ? (
         <div role="status" className="rounded-md bg-emerald-50 p-4 text-sm text-emerald-800">
           {t("beta.done")}{" "}
-          <Link href="/" className="underline">
+          <Link href="/products/finance" className="underline">
             {t("beta.home")}
           </Link>
         </div>

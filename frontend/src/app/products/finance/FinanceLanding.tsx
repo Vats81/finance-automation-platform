@@ -193,7 +193,9 @@ export default function LandingPage() {
   return (
     <div className="bg-white text-slate-900">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-6">
-        <div className="text-2xl font-bold tracking-tight text-brand-700">Finverlo</div>
+        <Link href="/" className="text-2xl font-bold tracking-tight text-brand-700">
+          Finverlo
+        </Link>
         <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 lg:flex">
           {NAV.map((item) => (
             <a key={item.href} href={item.href} className="hover:text-slate-900">

@@ -90,6 +90,17 @@ export default function PrivacyPage() {
                 to keep records longer (e.g. billing records for tax/accounting purposes).
               </p>
               <p className="mt-2">
+                If you ask for a consultation or write to us through the website, we keep what you typed (name,
+                business, email, phone if given, and your description of the work) and our notes on the
+                conversation, so that we can reply and follow up. We do not sell it or add you to a mailing
+                list. Ask us at support@finverlo.com and we will delete it. If nothing comes of an enquiry, we
+                aim to delete it within 24 months.
+              </p>
+              <p className="mt-2">
+                The demonstrations and the savings calculator on the website run in your browser. What you
+                type or choose there is not sent to us.
+              </p>
+              <p className="mt-2">
                 Accounting and bookkeeping firms may keep their clients&apos; books here. That data belongs to
                 the client and is held for the firm, which decides who on its staff can see it. We process it
                 only to run the service, and we can delete a client&apos;s business and its data when the

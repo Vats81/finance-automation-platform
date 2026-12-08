@@ -49,3 +49,15 @@ jobs:
           done
           echo "::error::The backend did not accept the request after 3 attempts."
           exit 1
+
+      - name: Remind the owner about sales follow-ups that are due
+        if: always()
+        env:
+          URL: ${{ vars.LEAD_REMINDER_URL || 'https://finance-automation-platform-1.onrender.com/api/v1/internal/leads/remind' }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "${CRON_SECRET}" ]; then
+            echo "CRON_SECRET is not set, so no reminder was sent."
+            exit 0
+          fi
+          curl -sS --fail --max-time 180 -X POST -H "X-Cron-Secret: ${CRON_SECRET}" "${URL}"

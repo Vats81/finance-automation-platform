@@ -5,9 +5,10 @@ import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  title: "Finverlo — GST bills, udhaar and daily hisaab for shops",
+  metadataBase: new URL("https://www.finverlo.com"),
+  title: { default: "Finverlo: AI and business automation services", template: "%s | Finverlo" },
   description:
-    "Make GST bills, send them on WhatsApp, track udhaar and see your daily hisaab. For shops and small businesses in India, in Hindi or English.",
+    "Business process automation, document processing, dashboards and custom software for businesses in India, and the Finverlo finance app.",
   manifest: "/manifest.webmanifest",
 };
 

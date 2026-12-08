@@ -19,6 +19,7 @@ from app.invoices.infrastructure import models as invoices_models  # noqa: F401
 from app.approvals.infrastructure import models as approvals_models  # noqa: F401
 from app.payments.infrastructure import models as payments_models  # noqa: F401
 from app.audit.infrastructure import models as audit_models  # noqa: F401
+from app.services_crm.infrastructure import models as services_crm_models  # noqa: F401
 
 config = context.config
 
