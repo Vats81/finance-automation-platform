@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/Card";
 import { FormField } from "@/components/ui/FormField";
 import { errorMessage } from "@/components/ui/InlineError";
 import { Input } from "@/components/ui/Input";
+import { draftQuoteFromLead, makeClientFromLead } from "@/lib/api/delivery";
 import { Lead, LeadChange, deleteLead, leadHistory, updateLead } from "@/lib/api/services";
 import { useLocalAuth } from "@/lib/auth/useLocalAuth";
 import { BUDGETS, COMPANY_SIZES, STATUS_LABELS, TIMELINES, TIME_SLOTS } from "@/lib/site/leadOptions";
@@ -24,6 +25,7 @@ export function LeadCard({ lead, onChanged }: { lead: Lead; onChanged: () => Pro
   const [history, setHistory] = useState<{ detail: string; created_at: string }[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [made, setMade] = useState<string | null>(null);
 
   // the server may change the date itself (closing a lead clears it)
   useEffect(() => setFollowUp(lead.follow_up_on ?? ""), [lead.follow_up_on]);
@@ -129,6 +131,38 @@ export function LeadCard({ lead, onChanged }: { lead: Lead; onChanged: () => Pro
               ))}
             </div>
           )}
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="secondary"
+              disabled={busy}
+              onClick={() =>
+                void run(async () => {
+                  const client = await makeClientFromLead(getAccessToken(), lead.id);
+                  setMade(`${client.company} is on the Clients screen.`);
+                })
+              }
+            >
+              Make a client
+            </Button>
+            <Button
+              variant="secondary"
+              disabled={busy}
+              onClick={() =>
+                void run(async () => {
+                  await draftQuoteFromLead(getAccessToken(), lead.id);
+                  setMade("A draft quotation was made. Review it on the Quotations screen.");
+                })
+              }
+            >
+              Draft a quotation
+            </Button>
+            {made && (
+              <span role="status" className="text-sm text-slate-600">
+                {made}
+              </span>
+            )}
+          </div>
 
           <form onSubmit={save} className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

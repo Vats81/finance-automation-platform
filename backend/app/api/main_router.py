@@ -42,6 +42,8 @@ def include_context_routers() -> None:
     from app.services_crm.api.routes import admin_router as services_admin_router
     from app.services_crm.api.routes import internal_router as services_internal_router
     from app.services_crm.api.routes import public_router as services_public_router
+    from app.services_delivery.api.routes import admin_router as delivery_admin_router
+    from app.services_delivery.api.routes import portal_router as delivery_portal_router
     from app.vendors.api.business_routes import router as business_vendors_router
     from app.vendors.api.routes import router as vendors_router
 
@@ -73,6 +75,8 @@ def include_context_routers() -> None:
     api_router.include_router(services_public_router)
     api_router.include_router(services_admin_router)
     api_router.include_router(services_internal_router)
+    api_router.include_router(delivery_admin_router)
+    api_router.include_router(delivery_portal_router)
 
     if get_settings().enable_legacy_ap_api:
         api_router.include_router(identity_router)

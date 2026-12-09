@@ -1,25 +1,26 @@
 import logging
 from logging.config import fileConfig
 
-from alembic import context
 from sqlalchemy import engine_from_config, pool
 from sqlalchemy.exc import OperationalError
 
+from alembic import context
+from app.approvals.infrastructure import models as approvals_models  # noqa: F401
+from app.audit.infrastructure import models as audit_models  # noqa: F401
 from app.config.settings import get_settings
+from app.identity.infrastructure import models as identity_models  # noqa: F401
+from app.invoices.infrastructure import models as invoices_models  # noqa: F401
+from app.payments.infrastructure import models as payments_models  # noqa: F401
+from app.purchase_orders.infrastructure import models as purchase_orders_models  # noqa: F401
+from app.services_crm.infrastructure import models as services_crm_models  # noqa: F401
+from app.services_delivery.infrastructure import models as services_delivery_models  # noqa: F401
 from app.shared.infrastructure.db.base import Base
 
 # Import every context's ORM models here so Base.metadata is fully
 # populated before autogenerate runs. Uncommented incrementally as each
 # bounded context's infrastructure/models.py is created.
 from app.shared.infrastructure.outbox import outbox_model  # noqa: F401
-from app.identity.infrastructure import models as identity_models  # noqa: F401
 from app.vendors.infrastructure import models as vendors_models  # noqa: F401
-from app.purchase_orders.infrastructure import models as purchase_orders_models  # noqa: F401
-from app.invoices.infrastructure import models as invoices_models  # noqa: F401
-from app.approvals.infrastructure import models as approvals_models  # noqa: F401
-from app.payments.infrastructure import models as payments_models  # noqa: F401
-from app.audit.infrastructure import models as audit_models  # noqa: F401
-from app.services_crm.infrastructure import models as services_crm_models  # noqa: F401
 
 config = context.config
 

@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/demos.test.mjs"
+    "test": "node --test tests/demos.test.mjs tests/paise.test.mjs"
   },
   "dependencies": {
     "@azure/msal-browser": "^3.27.0",
