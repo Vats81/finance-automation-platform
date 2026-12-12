@@ -21,6 +21,10 @@ export interface Service {
   useCases: string[];
   faqs: Faq[];
   demo?: { href: string; label: string };
+  /** Concrete jobs, shown as cards on the service page and the home page. */
+  examples?: { title: string; body: string }[];
+  /** What a first project normally hands over. The quotation is what binds. */
+  included?: string[];
 }
 
 const COMMON_FAQS: Faq[] = [
@@ -56,6 +60,14 @@ export const SERVICES: Service[] = [
       "A process that does not depend on one person's memory",
     ],
     useCases: ["Purchase approvals", "New client onboarding", "Leave and expense requests"],
+    examples: [
+      { title: "Invoice entry", body: "Bills arriving by email are read, checked and queued for your accounts software." },
+      { title: "Daily MIS email", body: "Yesterday's sales, collections and stock reach the owner each morning." },
+      { title: "Purchase approvals", body: "A request goes to the right person, with reminders until it is decided." },
+      { title: "Payment reminders", body: "Customers with overdue bills get a polite reminder you have approved." },
+      { title: "Lead follow-up", body: "Each enquiry is logged, assigned and chased before it goes cold." },
+      { title: "New joiner checklist", body: "Documents, logins and tasks are requested and tracked in one place." },
+    ],
     faqs: [
       {
         q: "Do we have to change the tools we use?",
@@ -133,6 +145,22 @@ export const SERVICES: Service[] = [
     integrations: ["Power BI", "Microsoft Fabric", "Azure SQL and PostgreSQL", "Excel and SharePoint"],
     benefits: ["Definitions everyone shares", "Scheduled refresh", "Drill-down from summary to detail"],
     useCases: ["Sales performance", "Cash flow and receivables", "Production and inventory"],
+    examples: [
+      { title: "Sales", body: "By month, branch, product and salesperson, against last year or a target." },
+      { title: "Money owed", body: "Who owes what, how late it is, and which customers to call first." },
+      { title: "Stock", body: "What is running out, what is not moving, and what money is tied up in it." },
+      { title: "Expenses", body: "Spend by head and branch against budget, down to the individual entry." },
+      { title: "Production", body: "Output, rejection and downtime by line, shift and item." },
+      { title: "Owner's summary", body: "One page with the few figures you check every morning." },
+    ],
+    included: [
+      "A list of agreed measures with their definitions",
+      "A cleaned data model connected to your sources",
+      "The dashboard pages in your own Power BI workspace",
+      "Scheduled refresh, where your sources allow it",
+      "A walkthrough for the people who will use it",
+    ],
+    demo: { href: "/demos/power-bi", label: "See a sample dashboard" },
     faqs: [
       {
         q: "Do we need Power BI licences?",

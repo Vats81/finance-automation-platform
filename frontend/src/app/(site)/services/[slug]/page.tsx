@@ -9,6 +9,7 @@ import {
   PrimaryLink,
   SecondaryLink,
   Section,
+  TILE_GRID_3,
 } from "@/components/site/Blocks";
 import { formatInr, getPublishedServices } from "@/lib/site/offerings";
 import { SERVICES, findService } from "@/lib/site/services";
@@ -63,6 +64,23 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <Section title="What we build" intro={service.solution}>
         <FlowDiagram steps={service.flow} label={`${service.name} workflow`} />
       </Section>
+      {service.examples && (
+        <Section title="Examples of what we can build">
+          <ul className={TILE_GRID_3}>
+            {service.examples.map((example) => (
+              <li key={example.title} className="rounded-lg border border-slate-200 bg-white p-5">
+                <h3 className="text-base font-semibold text-slate-900">{example.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{example.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {service.included && (
+        <Section title="What a first project includes" intro="Your quotation lists exactly what you get.">
+          <BulletList items={service.included} />
+        </Section>
+      )}
       <Section>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>

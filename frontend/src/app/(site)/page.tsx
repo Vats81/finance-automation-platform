@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SampleDashboard } from "@/components/site/SampleDashboard";
 import {
+  BulletList,
   ConsultationBand,
   FlowDiagram,
   PrimaryLink,
@@ -26,27 +28,65 @@ const APPROACH = ["Free consultation", "Written scope and quotation", "Build and
 
 export default async function HomePage() {
   const services = await getPublishedServices();
+  // hidden in Admin means hidden here too
+  const automation = services.find((s) => s.slug === "workflow-automation");
+  const powerBi = services.some((s) => s.slug === "power-bi-dashboards");
   return (
     <>
       <div className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24">
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-brand-700">
-            AI and business automation for Indian businesses
+            Power BI dashboards and business automation for Indian businesses
           </p>
           <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
             Automate operations. Reduce costs. Accelerate growth.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-slate-600">
-            We find the repetitive work in your business and build the software that does it: documents, reports,
-            follow-ups and approvals, connected to the tools you already use.
+            We build the Power BI dashboards you run your business from, and automate the repetitive work behind
+            them: documents, reports, follow-ups and approvals, connected to the tools you already use.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <PrimaryLink href="/book-consultation">Book a free consultation</PrimaryLink>
             <SecondaryLink href="/roi-calculator">Estimate your savings</SecondaryLink>
-            <SecondaryLink href="/demos">Try a demo</SecondaryLink>
+            <SecondaryLink href="/demos/power-bi">See a sample dashboard</SecondaryLink>
           </div>
         </div>
       </div>
+
+      {powerBi && (
+      <Section
+        title="Power BI dashboards"
+        intro="Sales, money owed, stock and expenses on one screen, refreshed from your own data. Choose a branch to see the figures change."
+      >
+        <SampleDashboard />
+        <div className="mt-6 flex flex-wrap gap-3">
+          <SecondaryLink href="/services/power-bi-dashboards">About Power BI dashboards</SecondaryLink>
+          <PrimaryLink href="/book-consultation?service=power-bi-dashboards">Ask for a dashboard</PrimaryLink>
+        </div>
+      </Section>
+      )}
+
+      {automation && (
+        <Section title="Automation" intro={automation.summary}>
+          <FlowDiagram steps={automation.flow} label="How an automated task runs" />
+          <ul className={`mt-8 ${TILE_GRID_3}`}>
+            {automation.examples?.map((example) => (
+              <li key={example.title} className="rounded-lg border border-slate-200 bg-white p-5">
+                <h3 className="text-base font-semibold text-slate-900">{example.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{example.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm font-semibold text-slate-900">Tools we work with</p>
+          <div className="mt-3">
+            <BulletList items={automation.integrations} />
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <SecondaryLink href="/services/workflow-automation">About workflow automation</SecondaryLink>
+            <PrimaryLink href="/book-consultation?service=workflow-automation">Ask for an automation</PrimaryLink>
+          </div>
+        </Section>
+      )}
 
       <Section title="What changes for your business">
         <div className={TILE_GRID_3}>

@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { ConsultationBand, PageHeader, Section, TILE_GRID_3, Tile } from "@/components/site/Blocks";
+import { ConsultationBand, PageHeader, Section, TILE_GRID, Tile } from "@/components/site/Blocks";
 
 export const metadata: Metadata = {
   title: "Automation demos",
-  description: "Try invoice reading, a spreadsheet report and email sorting, without an account.",
+  description: "Try a sample dashboard, invoice reading, a spreadsheet report and email sorting, without an account.",
   alternates: { canonical: "/demos" },
 };
 
 const DEMOS = [
+  {
+    href: "/demos/power-bi",
+    title: "Sample dashboard",
+    body: "Sales, money owed and product figures that change as you pick a branch.",
+  },
   {
     href: "/demos/invoice-reader",
     title: "Invoice reading",
@@ -30,7 +35,7 @@ export default function DemosPage() {
     <>
       <PageHeader title="Try it" intro="Small demonstrations on made-up data. No account needed." />
       <Section>
-        <div className={TILE_GRID_3}>
+        <div className={TILE_GRID}>
           {DEMOS.map((demo) => (
             <Tile key={demo.href} {...demo} />
           ))}
