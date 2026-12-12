@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from app.api.exception_handlers import register_exception_handlers
 from app.api.rate_limit import limiter
+from app.beta_waitlist.api import routes
 from app.beta_waitlist.api.routes import admin_router, get_waitlist_store, router
 from app.beta_waitlist.application.ports import IWaitlistStore, WaitlistEntry
 from app.beta_waitlist.application.use_cases import WaitlistEntryNotFoundException, update_entry
@@ -16,7 +17,9 @@ from app.beta_waitlist.domain.status import (
     WaitlistStatus,
     check_transition,
 )
+from app.bootstrap.container import get_email_sender
 from app.identity.api.dependencies import require_platform_admin
+from app.shared.application.ports import IEmailSender
 
 
 class MemoryStore(IWaitlistStore):
@@ -81,6 +84,17 @@ class MemoryStore(IWaitlistStore):
         return self.rows.pop(entry_id, None) is not None
 
 
+class Outbox(IEmailSender):
+    def __init__(self) -> None:
+        self.sent: list[dict[str, object]] = []
+        self.broken = False
+
+    async def send(self, *, to, subject, body, attachments=None, reply_to=None) -> None:  # type: ignore[no-untyped-def]
+        if self.broken:
+            raise RuntimeError("mail provider down")
+        self.sent.append({"to": to, "subject": subject, "body": body, "reply_to": reply_to})
+
+
 @pytest.fixture
 def api() -> tuple[TestClient, MemoryStore, FastAPI]:
     limiter.enabled = False
@@ -90,6 +104,7 @@ def api() -> tuple[TestClient, MemoryStore, FastAPI]:
     app.include_router(router, prefix="/api/v1")
     app.include_router(admin_router, prefix="/api/v1")
     app.dependency_overrides[get_waitlist_store] = lambda: store
+    app.dependency_overrides[get_email_sender] = Outbox
     yield TestClient(app, raise_server_exceptions=False), store, app
     limiter.enabled = True
 
@@ -114,6 +129,64 @@ def test_joining_registers_interest_only(api: tuple[TestClient, MemoryStore, Fas
     (entry,) = store.rows.values()
     assert entry.work_email == "asha@example.com"
     assert entry.status == WaitlistStatus.INTERESTED
+
+
+@pytest.fixture
+def outbox(api: tuple[TestClient, MemoryStore, FastAPI], monkeypatch: pytest.MonkeyPatch) -> Outbox:
+    box = Outbox()
+    api[2].dependency_overrides[get_email_sender] = lambda: box
+    settings = routes.get_settings().model_copy(
+        update={"contact_inbox_email": "owner@example.com", "frontend_base_url": "https://site.test"}
+    )
+    monkeypatch.setattr(routes, "get_settings", lambda: settings)
+    return box
+
+
+def test_the_owner_is_emailed_about_a_new_sign_up(
+    api: tuple[TestClient, MemoryStore, FastAPI], outbox: Outbox
+) -> None:
+    client, _, _ = api
+
+    client.post("/api/v1/beta-waitlist", json={**_GOOD, "business_name": "Rao\nBakes"})
+
+    (mail,) = outbox.sent
+    assert mail["to"] == "owner@example.com" and mail["reply_to"] == "asha@example.com"
+    assert mail["subject"] == "New beta sign-up: Rao Bakes"
+    assert "I never know my monthly profit" in str(mail["body"])
+    assert "https://site.test/admin/beta-waitlist" in str(mail["body"])
+
+
+def test_signing_up_again_does_not_email_the_owner_twice(
+    api: tuple[TestClient, MemoryStore, FastAPI], outbox: Outbox
+) -> None:
+    client, _, _ = api
+
+    client.post("/api/v1/beta-waitlist", json=_GOOD)
+    client.post("/api/v1/beta-waitlist", json={**_GOOD, "work_email": "ASHA@example.com"})
+
+    assert len(outbox.sent) == 1
+
+
+def test_no_email_for_a_bot_or_a_refused_form(
+    api: tuple[TestClient, MemoryStore, FastAPI], outbox: Outbox
+) -> None:
+    client, _, _ = api
+
+    client.post("/api/v1/beta-waitlist", json={**_GOOD, "website": "http://spam.example"})
+    client.post("/api/v1/beta-waitlist", json={**_GOOD, "acknowledged": False})
+
+    assert outbox.sent == []
+
+
+def test_a_failing_mail_provider_does_not_lose_the_sign_up(
+    api: tuple[TestClient, MemoryStore, FastAPI], outbox: Outbox
+) -> None:
+    client, store, _ = api
+    outbox.broken = True
+
+    response = client.post("/api/v1/beta-waitlist", json=_GOOD)
+
+    assert response.status_code == 201 and len(store.rows) == 1
 
 
 def test_the_visitor_must_acknowledge_the_private_beta_terms(

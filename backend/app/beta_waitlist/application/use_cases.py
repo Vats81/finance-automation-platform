@@ -44,6 +44,41 @@ async def update_entry(
     return updated
 
 
+# ------------------------------------------------------------- telling the owner
+
+
+async def notify_owner_of_signup(
+    entry: WaitlistEntry, sender: IEmailSender, *, inbox_email: str, frontend_base_url: str
+) -> None:
+    """Email the owner about a new sign-up. A failure is logged: the entry is already saved."""
+    if not inbox_email:
+        logger.info("Waitlist entry %s saved; CONTACT_INBOX_EMAIL not set, owner not emailed.", entry.id)
+        return
+    body = "\n".join(
+        [
+            f"Name: {entry.name}",
+            f"Email: {entry.work_email}",
+            f"Business: {entry.business_name or '(not given)'}",
+            f"Kind of business: {entry.business_type or '(not given)'}",
+            f"Keeps accounts in: {entry.bookkeeping_method or '(not given)'}",
+            f"Weekly feedback: {'yes' if entry.weekly_feedback_ok else 'no'}",
+            "",
+            "What they want help with:",
+            entry.reporting_problem or "(not given)",
+            "",
+            f"Review and invite: {frontend_base_url}/admin/beta-waitlist",
+        ]
+    )
+    # one line: these are visitor-typed words going into a mail header
+    who = " ".join((entry.business_name or entry.name).split())
+    try:
+        await sender.send(
+            to=inbox_email, subject=f"New beta sign-up: {who}", body=body, reply_to=entry.work_email
+        )
+    except Exception:  # noqa: BLE001 - the sign-up must not fail because of the email
+        logger.exception("Waitlist entry %s saved but the owner email failed.", entry.id)
+
+
 # ------------------------------------------------------------- the invitation email
 
 

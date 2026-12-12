@@ -51,7 +51,7 @@ In Render → your backend service → Environment, add:
 | Variable | Value | Why |
 |---|---|---|
 | `REGISTRATION_REQUIRES_INVITE` | `true` | Only emails you have moved to **Invited** on the waitlist can create an account |
-| `CONTACT_INBOX_EMAIL` | your support address (optional) | Get an email for each demo-request form |
+| `CONTACT_INBOX_EMAIL` | your support address (optional) | Get an email for each demo request, consultation request and new beta sign-up |
 
 Save, let it redeploy, then **test it**: try to sign up with an address that is
 not on the waitlist - you should see "Sign-up is by invitation during the

@@ -1,12 +1,17 @@
 import uuid
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 from app.api.rate_limit import limiter
 from app.beta_waitlist.application.ports import IWaitlistStore, WaitlistEntry
-from app.beta_waitlist.application.use_cases import build_invitation_draft, send_invitation, update_entry
+from app.beta_waitlist.application.use_cases import (
+    build_invitation_draft,
+    notify_owner_of_signup,
+    send_invitation,
+    update_entry,
+)
 from app.beta_waitlist.domain.status import WaitlistStatus
 from app.beta_waitlist.infrastructure.store_impl import SqlAlchemyWaitlistStore
 from app.bootstrap.container import get_email_sender, get_uow
@@ -80,7 +85,9 @@ class UpdateWaitlistEntryBody(BaseModel):
 async def join_waitlist(
     request: Request,
     body: JoinWaitlistBody,
+    background: BackgroundTasks,
     store: IWaitlistStore = Depends(get_waitlist_store),
+    email_sender: IEmailSender = Depends(get_email_sender),
 ) -> JoinWaitlistResponse:
     """Registers interest only. Creates no account and grants no access; the
     answer is identical for a new and a returning email, so it cannot be used to
@@ -94,7 +101,8 @@ async def join_waitlist(
             detail="Please confirm you understand this is a private beta and that you will not send bank "
             "details or real financial files.",
         )
-    await store.upsert_interest(
+    is_new = await store.get_by_email(str(body.work_email).strip().lower()) is None
+    entry = await store.upsert_interest(
         name=body.name,
         work_email=str(body.work_email),
         business_name=body.business_name or None,
@@ -103,6 +111,16 @@ async def join_waitlist(
         reporting_problem=body.reporting_problem or None,
         weekly_feedback_ok=body.weekly_feedback_ok,
     )
+    if is_new:
+        # sent after the reply, so the time taken does not show whether the email was already on the list
+        settings = get_settings()
+        background.add_task(
+            notify_owner_of_signup,
+            entry,
+            email_sender,
+            inbox_email=settings.contact_inbox_email,
+            frontend_base_url=settings.frontend_base_url,
+        )
     return JoinWaitlistResponse()
 
 
