@@ -3,11 +3,16 @@ import { ConsultationBand, PageHeader, Section, TILE_GRID, Tile } from "@/compon
 
 export const metadata: Metadata = {
   title: "Automation demos",
-  description: "Try a sample dashboard, invoice reading, a spreadsheet report and email sorting, without an account.",
+  description: "Try a sample dashboard, invoice reading, a GSTIN checker, a spreadsheet report and email sorting, without an account.",
   alternates: { canonical: "/demos" },
 };
 
 const DEMOS = [
+  {
+    href: "/demos/gstin-checker",
+    title: "GSTIN checker",
+    body: "Paste a list of GSTINs and see which have a typing mistake.",
+  },
   {
     href: "/demos/power-bi",
     title: "Sample dashboard",

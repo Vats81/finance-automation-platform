@@ -6,6 +6,7 @@ const invoice = await load("demos/invoice");
 const report = await load("demos/report");
 const email = await load("demos/email");
 const roi = await load("demos/roi");
+const gst = await load("demos/gstin");
 
 test("a clean invoice is read with nothing to fix", () => {
   const r = invoice.readInvoice(invoice.SAMPLE_INVOICES[0].text);
@@ -73,4 +74,32 @@ test("it never claims a payback when running costs eat the saving, or more hours
   const silly = roi.estimateRoi({ ...base, employees: 1, hoursPerWeekEach: 500, automatablePercent: 400 });
   assert.equal(silly.hoursSavedPerMonth, 176);
   assert.equal(roi.estimateRoi({ ...base, employees: Number.NaN }).monthlySavings, 0);
+});
+
+test("two published GSTINs pass and a changed last character fails", () => {
+  assert.equal(gst.checkGstin("27AAPFU0939F1ZV").valid, true);
+  assert.equal(gst.checkGstin("29aagcb7383j1z4").valid, true);
+  assert.match(gst.checkGstin("27AAPFU0939F1ZW").problems.join(" "), /last character/);
+});
+
+test("a GSTIN reports its state, PAN and holder", () => {
+  const r = gst.checkGstin(" 27AAPFU0939F1ZV ");
+  assert.deepEqual([r.state, r.pan, r.holder], ["Maharashtra", "AAPFU0939F", "Firm or LLP"]);
+});
+
+test("each kind of mistake is named", () => {
+  assert.match(gst.checkGstin("27AAPFU0939F1Z").problems.join(" "), /15 characters; this has 14/);
+  assert.match(gst.checkGstin("25AAPFU0939F1ZV").problems.join(" "), /not a current state code/);
+  assert.match(gst.checkGstin("27AAPFU0939F1XV").problems.join(" "), /Character 14/);
+  assert.match(gst.checkGstin("27AAPQU0939F1ZV").problems.join(" "), /holder type/);
+  assert.match(gst.checkGstin("27AAP-U0939F1ZV").problems.join(" "), /letters and digits/);
+});
+
+test("a pasted list is split on any separator, repeats are checked once and the number is capped", () => {
+  const list = gst.checkList("27AAPFU0939F1ZV,29AAGCB7383J1Z4;27AAPFU0939F1ZV\n\n bad ");
+  assert.deepEqual(list.results.map((r) => r.valid), [true, true, false]);
+  const many = Array.from({ length: 600 }, (_, i) => `X${i}`).join("\n");
+  const capped = gst.checkList(many);
+  assert.equal(capped.results.length, 500);
+  assert.equal(capped.tooMany, true);
 });

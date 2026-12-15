@@ -10,6 +10,7 @@ const PAGES = [
   "/industries",
   "/demos",
   "/demos/power-bi",
+  "/demos/gstin-checker",
   "/demos/invoice-reader",
   "/demos/spreadsheet-report",
   "/demos/email-triage",
