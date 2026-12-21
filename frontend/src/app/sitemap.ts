@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { INDUSTRIES } from "@/lib/site/industries";
 import { getPublishedServices } from "@/lib/site/offerings";
 
+// Rebuilt at most every five minutes so a service added, hidden or repriced in Admin reaches the sitemap
+// without a new deploy.
+export const revalidate = 300;
+
 const PAGES = [
   "/",
   "/products",
