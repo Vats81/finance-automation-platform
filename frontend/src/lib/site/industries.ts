@@ -34,7 +34,7 @@ export const INDUSTRIES: Industry[] = [
       { task: "Weekly client status updates", automated: "Pipeline report generated per client" },
     ],
     flow: ["Application received", "Parsed and tagged", "Shortlist reviewed", "Interview scheduled"],
-    services: ["crm-lead-automation", "ai-document-processing", "custom-ai-assistants"],
+    services: ["crm-lead-automation", "ai-document-processing", "ai-agents"],
   },
   {
     slug: "real-estate",

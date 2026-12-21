@@ -246,6 +246,72 @@ export const SERVICES: Service[] = [
     ],
   },
   {
+    slug: "ai-agents",
+    name: "AI Agents for Business Tasks",
+    startingPriceInr: 49999,
+    timeline: "3-5 weeks",
+    summary: "An AI agent that does one defined job across your tools, with a person approving anything that matters.",
+    problems: [
+      "Routine jobs that need several steps and some judgement still need a person at every step.",
+      "Fixed-rule automations break when the email, invoice or request is worded differently each time.",
+      "You want AI to do work, not just answer questions, but not to act without limits.",
+    ],
+    solution:
+      "We build one agent for one clearly defined job. It reads the input, works out the next step using your rules, and uses only the tools and accounts you give it. Before anything hard to undo, such as messaging a customer, paying or deleting, it stops and asks a person. Every action is logged.",
+    flow: [
+      "Email, form, message or schedule starts it",
+      "Agent reads the task and plans the steps",
+      "Uses your tools within set limits",
+      "A person approves what matters",
+      "Result logged and reported",
+    ],
+    integrations: [
+      "n8n",
+      "Microsoft Power Automate",
+      "Google Workspace",
+      "Microsoft 365",
+      "REST APIs and webhooks",
+      "OpenAI or Anthropic APIs",
+    ],
+    benefits: [
+      "Copes with varied inputs that fixed rules cannot",
+      "Limited permissions and a log of every action",
+      "A person stays in control of the decisions that matter",
+    ],
+    useCases: ["Chasing overdue invoices", "Sorting and drafting replies for a shared inbox", "Matching a bank statement to your books"],
+    examples: [
+      { title: "Invoice chaser", body: "Finds bills past their due date, drafts a reminder for each customer in your tone, and sends only the ones you approve." },
+      { title: "Inbox helper", body: "Sorts incoming email by type, drafts replies from your approved answers, and flags what needs you." },
+      { title: "Bank matching", body: "Matches statement lines to your records and lists the ones it could not match, with its reason." },
+      { title: "Supplier follow-up", body: "Checks open orders against promised dates and drafts a note to each supplier who is late." },
+      { title: "Lead notes", body: "Reads each new enquiry's company website and prepares a short note before your first call." },
+      { title: "Weekly summary", body: "Pulls figures from your sheets, writes a plain-language summary and sends it to you to review." },
+    ],
+    included: [
+      "One agent for one defined job, described in writing",
+      "The tools it may use and what it may never do",
+      "Approval steps for sending, paying and deleting",
+      "A log of its actions that you can read",
+      "A test on your own real examples before it goes live",
+      "A short guide for your team",
+    ],
+    faqs: [
+      {
+        q: "How is an agent different from a chatbot or a normal automation?",
+        a: "A chatbot answers questions. A normal automation follows fixed steps. An agent decides the steps for a task whose input varies, and uses tools to carry them out. Where the job is fixed, we will tell you plain automation is simpler and cheaper.",
+      },
+      {
+        q: "Can it make mistakes?",
+        a: "Yes. AI can misread a request or get something wrong. That is why we limit what it can do, require your approval for anything hard to undo, keep a log, and test it on your own examples before go-live. We do not promise it is right every time.",
+      },
+      {
+        q: "What does it cost to run?",
+        a: "The AI provider charges by usage, which depends on how much work it does. We estimate this in the quotation, and the agent runs on your own provider account so you see the bill and can set a spending limit.",
+      },
+      ...COMMON_FAQS,
+    ],
+  },
+  {
     slug: "end-to-end-automation",
     name: "End-to-End Business Automation",
     startingPriceInr: 99999,
