@@ -163,6 +163,8 @@ class Settings(BaseSettings):
     # Shared secret for the scheduled job that sends the WhatsApp summaries (POST /internal/summaries/send).
     # Empty disables the endpoint entirely.
     cron_secret: str = Field(default="", alias="CRON_SECRET")
+    # Shared with the Gmail connector that sends outreach. Blank = the connector endpoints are off.
+    outreach_key: str = Field(default="", alias="OUTREACH_KEY")
     whatsapp_provider: Literal["console", "twilio"] = Field(default="console", alias="WHATSAPP_PROVIDER")
     twilio_account_sid: str = Field(default="", alias="TWILIO_ACCOUNT_SID")
     twilio_auth_token: str = Field(default="", alias="TWILIO_AUTH_TOKEN")

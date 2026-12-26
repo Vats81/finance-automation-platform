@@ -10,6 +10,7 @@ from app.audit.infrastructure import models as audit_models  # noqa: F401
 from app.config.settings import get_settings
 from app.identity.infrastructure import models as identity_models  # noqa: F401
 from app.invoices.infrastructure import models as invoices_models  # noqa: F401
+from app.outreach.infrastructure import models as outreach_models  # noqa: F401
 from app.payments.infrastructure import models as payments_models  # noqa: F401
 from app.purchase_orders.infrastructure import models as purchase_orders_models  # noqa: F401
 from app.services_crm.infrastructure import models as services_crm_models  # noqa: F401
