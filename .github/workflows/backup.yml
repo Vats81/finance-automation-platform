@@ -64,15 +64,19 @@ jobs:
           echo "Authenticating as platform admin..."
           token=""
           for attempt in $(seq 1 6); do
-            resp="$(curl -sS --max-time 120 -X POST "${BASE_URL}/auth/login" \
+            resp="$(curl -sS --max-time 120 -w '\n%{http_code}' -X POST "${BASE_URL}/auth/login" \
               -H 'Content-Type: application/json' \
               -d "{\"email\":\"${ADMIN_EMAIL}\",\"password\":\"${ADMIN_PASSWORD}\"}" || true)"
-            token="$(printf '%s' "${resp}" | jq -r '.access_token // empty')"
+            status="${resp##*$'\n'}"
+            resp="${resp%$'\n'*}"
+            # An error page instead of JSON (server waking or refusing) makes jq fail; under
+            # "set -e" that ended the job before it could retry.
+            token="$(printf '%s' "${resp}" | jq -r '.access_token // empty' 2>/dev/null || true)"
             if [ -n "${token}" ]; then
               echo "Logged in on attempt ${attempt}."
               break
             fi
-            echo "Attempt ${attempt}: no token yet ($(printf '%s' "${resp}" | head -c 200)). Sleeping 20s."
+            echo "Attempt ${attempt}: no token yet (HTTP ${status}: $(printf '%s' "${resp}" | head -c 200)). Sleeping 20s."
             sleep 20
           done
           if [ -z "${token}" ]; then
