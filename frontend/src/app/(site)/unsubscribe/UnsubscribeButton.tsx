@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { errorMessage } from "@/components/ui/InlineError";
-import { unsubscribe } from "@/lib/api/outreach";
+import { unsubscribe } from "@/lib/api/growth";
 
 export function UnsubscribeButton({ token }: { token: string }) {
   const [state, setState] = useState<{

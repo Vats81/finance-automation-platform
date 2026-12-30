@@ -1,0 +1,46 @@
+name: AI Growth Center tick
+
+# The backend runs its own scheduler every minute while it is awake. This is the backup for a free host that
+# has gone to sleep: it wakes the server and asks it to run whatever is due. A schedule slot and an email can
+# only ever be taken once, so an extra or late run is harmless.
+#
+# Needs the same CRON_SECRET on Render and in the repository secrets as the WhatsApp summaries do.
+# Every 30 minutes from 05:30 to 19:00 India time.
+
+on:
+  schedule:
+    - cron: "*/30 0-13 * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: growth-tick
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Ask the backend to run what is due
+        env:
+          URL: ${{ vars.GROWTH_TICK_URL || 'https://finance-automation-platform-1.onrender.com/api/v1/internal/growth/tick' }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "${CRON_SECRET}" ]; then
+            echo "::warning::The CRON_SECRET repository secret is not set, so no tick was sent."
+            exit 0
+          fi
+          for attempt in 1 2 3; do
+            code="$(curl -sS --max-time 120 -o /dev/null -w '%{http_code}' -X POST -H "X-Cron-Secret: ${CRON_SECRET}" "${URL}" || true)"
+            echo "attempt ${attempt}: HTTP ${code}"
+            if [ "${code}" = "202" ]; then exit 0; fi
+            if [ "${code}" = "404" ] || [ "${code}" = "403" ]; then
+              echo "::error::The backend refused the request (HTTP ${code}). Check CRON_SECRET matches on Render and GitHub."
+              exit 1
+            fi
+            sleep 30
+          done
+          echo "::error::The backend did not accept the tick after 3 attempts."
+          exit 1

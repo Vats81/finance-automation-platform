@@ -27,15 +27,16 @@ def include_context_routers() -> None:
     from app.data_import.api.routes import router as data_import_router
     from app.expenses.api.routes import router as expenses_router
     from app.firms.api.routes import router as firms_router
+    from app.growth.api.admin import router as growth_admin_router
+    from app.growth.api.connector import connector_router as outreach_connector_router
+    from app.growth.api.connector import public_router as outreach_public_router
+    from app.growth.api.connector import scheduler_router as growth_scheduler_router
     from app.identity.api.auth_routes import router as auth_router
     from app.identity.api.routes import router as identity_router
     from app.integrations.api.routes import router as integrations_router
     from app.inventory.api.routes import router as inventory_router
     from app.invoices.api.routes import router as invoices_router
     from app.notifications.api.routes import router as notifications_router
-    from app.outreach.api.routes import admin_router as outreach_admin_router
-    from app.outreach.api.routes import connector_router as outreach_connector_router
-    from app.outreach.api.routes import public_router as outreach_public_router
     from app.payments.api.routes import router as payments_router
     from app.personal_finance.api.routes import router as personal_finance_router
     from app.purchase_orders.api.routes import router as purchase_orders_router
@@ -80,7 +81,8 @@ def include_context_routers() -> None:
     api_router.include_router(services_internal_router)
     api_router.include_router(delivery_admin_router)
     api_router.include_router(delivery_portal_router)
-    api_router.include_router(outreach_admin_router)
+    api_router.include_router(growth_admin_router)
+    api_router.include_router(growth_scheduler_router)
     api_router.include_router(outreach_connector_router)
     api_router.include_router(outreach_public_router)
 

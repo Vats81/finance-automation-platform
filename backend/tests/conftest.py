@@ -24,6 +24,7 @@ from app.business.infrastructure import models as business_models  # noqa: F401
 from app.contact.infrastructure import models as contact_models  # noqa: F401
 from app.customers.infrastructure import models as customers_models  # noqa: F401
 from app.expenses.infrastructure import models as expenses_models  # noqa: F401
+from app.growth import models as growth_models  # noqa: F401
 from app.identity.infrastructure import models as identity_models  # noqa: F401
 from app.inventory.infrastructure import models as inventory_models  # noqa: F401
 from app.invoices.infrastructure import models as invoices_models  # noqa: F401

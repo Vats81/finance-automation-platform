@@ -188,6 +188,16 @@ class Settings(BaseSettings):
     groq_model: str = Field(default="openai/gpt-oss-120b", alias="GROQ_MODEL")
     groq_vision_model: str = Field(default="qwen/qwen3.8-27b", alias="GROQ_VISION_MODEL")
 
+    # AI Growth Center (internal). Each AI provider is optional; without a key the agents use fixed
+    # rules and templates. Web search is needed only for discovering new leads and market topics.
+    openai_api_key: str = Field(default="", alias="OPENAI_API_KEY")
+    gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
+    openrouter_api_key: str = Field(default="", alias="OPENROUTER_API_KEY")
+    local_ai_base_url: str = Field(default="", alias="LOCAL_AI_BASE_URL")
+    local_ai_api_key: str = Field(default="", alias="LOCAL_AI_API_KEY")
+    tavily_api_key: str = Field(default="", alias="TAVILY_API_KEY")
+    growth_scheduler: bool = Field(default=True, alias="GROWTH_SCHEDULER")
+
     # --- One-time demo-account seeding (free-tier hosts with no shell access) ---
     # Blank by default, which disables the endpoint entirely (see api/seed.py).
     seed_secret: str = Field(default="", alias="SEED_SECRET")
