@@ -3,16 +3,22 @@
 The app uses an async Postgres session. These tests put the same calls on top of an ordinary SQLite
 session, so the whole workflow runs anywhere, including CI, with no database server. Autoflush is off,
 as it is in the app.
+
+Set TEST_DATABASE_URL (postgresql+asyncpg://...) to run the same tests on a real Postgres, which is
+stricter about text lengths, types and queries. Each test gets its own schema there and drops it.
 """
 
+import os
+import uuid
 from collections.abc import Iterator
 from datetime import datetime, timezone
 from typing import Any
 
 import pytest
-from sqlalchemy import DateTime, create_engine, event
+from sqlalchemy import DateTime, create_engine, event, text
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import Session
-from sqlalchemy.pool import StaticPool
+from sqlalchemy.pool import NullPool, StaticPool
 from sqlalchemy.types import TypeDecorator
 
 from app.growth import models  # noqa: F401
@@ -88,13 +94,47 @@ def _tables() -> list:
     return [
         t
         for t in Base.metadata.sorted_tables
-        if t.name.startswith("growth_") or t.name in ("service_offerings", "service_clients")
+        if t.name.startswith("growth_") or t.name in ("service_offerings", "service_leads", "service_clients")
     ]
+
+
+def _price_list() -> ServiceOfferingModel:
+    return ServiceOfferingModel(
+        slug="power-bi",
+        name="Power BI dashboards",
+        starting_price_inr=15000,
+        timeline="1-2 weeks",
+        is_published=True,
+        position=1,
+    )
+
+
+def _on_postgres(url: str) -> Iterator[Any]:
+    schema = f"growth_test_{uuid.uuid4().hex}"
+    setup = create_engine(url.replace("+asyncpg", "+psycopg2"))
+    with setup.begin() as connection:
+        connection.execute(text(f'CREATE SCHEMA "{schema}"'))
+    scoped = setup.execution_options(schema_translate_map={None: schema})
+    Base.metadata.create_all(scoped, tables=_tables())
+    with Session(scoped) as session:
+        session.add(_price_list())
+        session.commit()
+    # no pool: every test has its own event loop, and a connection belongs to the loop that opened it
+    engine = create_async_engine(
+        url, poolclass=NullPool, connect_args={"server_settings": {"search_path": schema}}
+    )
+    yield async_sessionmaker(engine, expire_on_commit=False, autoflush=False)
+    with setup.begin() as connection:
+        connection.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
+    setup.dispose()
 
 
 @pytest.fixture
 def db() -> Iterator[Any]:
     """A factory of sessions on one fresh database, used like the app's session factory."""
+    if url := os.environ.get("TEST_DATABASE_URL"):
+        yield from _on_postgres(url)
+        return
     swapped = []
     for table in _tables():
         for column in table.columns:
@@ -114,16 +154,7 @@ def db() -> Iterator[Any]:
 
     Base.metadata.create_all(engine, tables=_tables())
     with Session(engine) as session:
-        session.add(
-            ServiceOfferingModel(
-                slug="power-bi",
-                name="Power BI dashboards",
-                starting_price_inr=15000,
-                timeline="1-2 weeks",
-                is_published=True,
-                position=1,
-            )
-        )
+        session.add(_price_list())
         session.commit()
     yield lambda: AsyncShim(Session(engine, expire_on_commit=False, autoflush=False))
     engine.dispose()
