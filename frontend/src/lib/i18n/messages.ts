@@ -44,6 +44,7 @@ export const messages = {
   "nav.integrations": ["Integrations", "इंटीग्रेशन"],
   "nav.settings": ["Settings", "सेटिंग्स"],
   "nav.help": ["Help", "मदद"],
+  "nav.admin": ["Admin", "एडमिन"],
   "nav.income": ["Income", "आमदनी"],
   "nav.spending": ["Spending", "खर्च"],
   "nav.budgets": ["Budgets", "बजट"],

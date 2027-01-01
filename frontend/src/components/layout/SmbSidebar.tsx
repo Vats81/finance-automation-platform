@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLocalAuth } from "@/lib/auth/useLocalAuth";
 import { useCurrentBusiness } from "@/lib/business/CurrentBusinessContext";
 import { MessageKey } from "@/lib/i18n/messages";
 import { useT } from "@/lib/i18n/LanguageProvider";
@@ -73,11 +74,18 @@ function NavLink({
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { t } = useT();
+  const { user } = useLocalAuth();
   const { businesses, firms, currentFirm, currentBusiness } = useCurrentBusiness();
   const navItems = currentBusiness?.business.kind === "personal" ? PERSONAL_NAV_ITEMS : NAV_ITEMS;
 
   return (
     <div className="space-y-6">
+      {user?.is_platform_admin && (
+        // first, so it is on screen without scrolling; the admin pages check the account themselves
+        <ul className="border-b border-slate-200 pb-3">
+          <NavLink href="/admin" label="nav.admin" isActive={false} onNavigate={onNavigate} />
+        </ul>
+      )}
       {firms.length > 0 && (
         <div>
           <div className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
