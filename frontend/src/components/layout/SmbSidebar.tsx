@@ -11,6 +11,7 @@ const NAV_ITEMS: { href: string; label: MessageKey }[] = [
   { href: "/app/dashboard", label: "nav.overview" },
   { href: "/app/sales", label: "nav.sales" },
   { href: "/app/udhaar", label: "nav.udhaar" },
+  { href: "/app/reminders", label: "nav.reminders" },
   { href: "/app/summary", label: "nav.summary" },
   { href: "/app/expenses", label: "nav.expenses" },
   { href: "/app/purchases", label: "nav.purchases" },

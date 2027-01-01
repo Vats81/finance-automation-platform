@@ -37,6 +37,7 @@ def include_context_routers() -> None:
     from app.inventory.api.routes import router as inventory_router
     from app.invoices.api.routes import router as invoices_router
     from app.notifications.api.routes import router as notifications_router
+    from app.payment_reminders.api.routes import router as reminders_router
     from app.payments.api.routes import router as payments_router
     from app.personal_finance.api.routes import router as personal_finance_router
     from app.purchase_orders.api.routes import router as purchase_orders_router
@@ -71,6 +72,7 @@ def include_context_routers() -> None:
     api_router.include_router(integrations_router)
     api_router.include_router(expenses_router)
     api_router.include_router(sales_router)
+    api_router.include_router(reminders_router)
     api_router.include_router(public_invoices_router)
     api_router.include_router(inventory_router)
     api_router.include_router(purchases_router)

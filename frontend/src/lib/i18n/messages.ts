@@ -227,6 +227,36 @@ export const messages = {
   "summary.loadFailed": ["Could not load the summary", "सारांश लोड नहीं हो सका"],
   "summary.saveFailed": ["Could not save", "सेव नहीं हो सका"],
 
+  // ---- Payment reminders
+  "nav.reminders": ["Payment reminders", "भुगतान रिमाइंडर"],
+  "rem.title": ["Payment reminders", "भुगतान रिमाइंडर"],
+  "rem.subtitle": [
+    "Customers with late bills. Read each message, then send it. Nothing goes out on its own.",
+    "जिन ग्राहकों के बिल बकाया हैं। संदेश पढ़ें, फिर भेजें। अपने आप कुछ नहीं भेजा जाता।",
+  ],
+  "rem.nothing": ["No reminders are due today.", "आज कोई रिमाइंडर बाकी नहीं है।"],
+  "rem.daysLate": ["{n} days late", "{n} दिन देरी"],
+  "rem.sendEmail": ["Send email", "ईमेल भेजें"],
+  "rem.whatsapp": ["Open in WhatsApp", "WhatsApp में खोलें"],
+  "rem.markSent": ["I sent it", "मैंने भेज दिया"],
+  "rem.noEmail": ["No email address saved for this customer", "इस ग्राहक का ईमेल सेव नहीं है"],
+  "rem.alreadyReminded": [
+    "Customers already reminded and not due another yet: {n}",
+    "जिन ग्राहकों को याद दिलाया जा चुका है: {n}",
+  ],
+  "rem.notLateYet": ["Unpaid bills that are not late enough yet: {n}", "बिल जिनकी अभी देरी नहीं हुई: {n}"],
+  "rem.withoutCustomer": [
+    "Unpaid bills with no customer, so no one to remind: {n}",
+    "बिना ग्राहक वाले बकाया बिल, इसलिए याद नहीं दिला सकते: {n}",
+  ],
+  "rem.schedule": ["When to remind", "कब याद दिलाएँ"],
+  "rem.creditDays": [
+    "If a bill has no due date, it is due this many days after the bill date",
+    "यदि बिल पर देय तारीख नहीं है, तो बिल की तारीख के इतने दिन बाद देय",
+  ],
+  "rem.stageDays": ["Remind this many days late (for example 3, 7, 15)", "इतने दिन देरी पर याद दिलाएँ (जैसे 3, 7, 15)"],
+  "rem.save": ["Save", "सेव करें"],
+
   // ---- WhatsApp texts the app writes for the user to send
   "wa.hello": ["Hello {name},", "नमस्ते {name},"],
   "wa.helloPlain": ["Hello,", "नमस्ते,"],

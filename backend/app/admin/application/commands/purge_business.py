@@ -11,6 +11,10 @@ from app.business.infrastructure.models import BusinessMembershipModel, Business
 from app.customers.infrastructure.models import CustomerModel
 from app.expenses.infrastructure.models import ExpenseModel
 from app.inventory.infrastructure.models import ProductModel
+from app.payment_reminders.infrastructure.models import (
+    PaymentReminderModel,
+    PaymentReminderSettingsModel,
+)
 from app.personal_finance.infrastructure.models import BudgetModel, IncomeModel
 from app.purchases.infrastructure.models import PurchaseModel
 from app.sales.infrastructure.models import InvoiceShareLinkModel, SaleModel
@@ -34,6 +38,8 @@ BUSINESS_SCOPED_MODELS: tuple[type, ...] = (
     BusinessAuditEventModel,
     IncomeModel,
     BudgetModel,
+    PaymentReminderModel,
+    PaymentReminderSettingsModel,
 )
 
 
